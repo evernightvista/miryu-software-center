@@ -4,17 +4,144 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusMessage>
+#include <QDBusReply>
+#include <QDebug>
 #include <QTimer>
 #include <QFileInfo>
 #include <QStringList>
 #include <QIcon>
 #include <QUrl>
+#include <QElapsedTimer>
+#include <QSocketNotifier>
+#include <QThread>
 
 #include <KAboutData>
 #include <KLocalizedString>
 #include <KCrash>
 #include <KDBusService>
 #include <KMessageBox>
+
+#include <cerrno>
+#include <csignal>
+#include <cstring>
+#include <sys/socket.h>
+#include <unistd.h>
+
+namespace {
+
+volatile sig_atomic_t g_signalWriteFd = -1;
+
+void handleTerminationSignal(int signalNumber)
+{
+    const int savedErrno = errno;
+    if (g_signalWriteFd >= 0) {
+        const char value = static_cast<char>(signalNumber);
+        const ssize_t result = ::write(static_cast<int>(g_signalWriteFd), &value, 1);
+        (void)result;
+    }
+    errno = savedErrno;
+}
+
+void installTerminationSignalHandlers(QCoreApplication &app)
+{
+    int signalFds[2];
+    if (::socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0, signalFds) != 0) {
+        qWarning() << "Could not install termination signal handlers:" << std::strerror(errno);
+        return;
+    }
+
+    const int readFd = signalFds[0];
+    const int writeFd = signalFds[1];
+    g_signalWriteFd = writeFd;
+
+    // The POSIX handler only writes one byte. All Qt cleanup runs later in the
+    // normal event loop, where it is safe to stop processes and close D-Bus.
+    auto *notifier = new QSocketNotifier(readFd, QSocketNotifier::Read, &app);
+    QObject::connect(notifier, &QSocketNotifier::activated, &app,
+                     [&app, notifier, readFd]() {
+        notifier->setEnabled(false);
+        char value;
+        while (::read(readFd, &value, 1) == 1) {
+        }
+        app.quit();
+    });
+
+    struct sigaction action {};
+    action.sa_handler = handleTerminationSignal;
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+    for (const int signalNumber : {SIGINT, SIGTERM, SIGHUP}) {
+        if (::sigaction(signalNumber, &action, nullptr) != 0)
+            qWarning() << "Could not handle signal" << signalNumber << ':' << std::strerror(errno);
+    }
+
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, [readFd, writeFd]() {
+        g_signalWriteFd = -1;
+        ::close(readFd);
+        ::close(writeFd);
+    });
+}
+
+void terminateUnresponsivePreviousInstance()
+{
+    const QString serviceName = QStringLiteral("org.miryugaming.PackageManager");
+    const QDBusConnection bus = QDBusConnection::sessionBus();
+    QDBusConnectionInterface *busInterface = bus.interface();
+    if (!bus.isConnected() || !busInterface || !busInterface->isServiceRegistered(serviceName))
+        return;
+
+    const QDBusMessage ping = QDBusMessage::createMethodCall(
+        serviceName, QStringLiteral("/"), QStringLiteral("org.freedesktop.DBus.Peer"),
+        QStringLiteral("Ping"));
+    const QDBusMessage reply = bus.call(ping, QDBus::Block, 2000);
+    const bool timedOut = reply.type() == QDBusMessage::InvalidMessage ||
+        (reply.type() == QDBusMessage::ErrorMessage &&
+         (reply.errorName() == QStringLiteral("org.freedesktop.DBus.Error.NoReply") ||
+          reply.errorName() == QStringLiteral("org.freedesktop.DBus.Error.Timeout")));
+    if (!timedOut)
+        return;
+
+    const QDBusReply<uint> pidReply = busInterface->servicePid(serviceName);
+    if (!pidReply.isValid())
+        return;
+    const uint ownerPid = pidReply.value();
+    if (ownerPid == 0 || ownerPid == static_cast<uint>(::getpid()))
+        return;
+
+    qWarning() << "Previous Miryu Software Center instance is unresponsive; stopping PID"
+               << ownerPid;
+    const pid_t pid = static_cast<pid_t>(ownerPid);
+    if (::kill(pid, SIGTERM) != 0 && errno != ESRCH) {
+        qWarning() << "Could not terminate previous instance:" << std::strerror(errno);
+        return;
+    }
+
+    QElapsedTimer timer;
+    timer.start();
+    while (timer.elapsed() < 2000) {
+        if (!busInterface->isServiceRegistered(serviceName))
+            return;
+        QThread::msleep(50);
+    }
+
+    // Re-check the owner before SIGKILL so a process that exited and whose PID
+    // was reused cannot be signalled accidentally.
+    const QDBusReply<uint> currentPid = busInterface->servicePid(serviceName);
+    if (!currentPid.isValid() || currentPid.value() != ownerPid)
+        return;
+    if (::kill(pid, SIGKILL) != 0 && errno != ESRCH) {
+        qWarning() << "Could not kill previous instance:" << std::strerror(errno);
+        return;
+    }
+
+    timer.restart();
+    while (timer.elapsed() < 1000 && busInterface->isServiceRegistered(serviceName))
+        QThread::msleep(50);
+}
+
+} // namespace
 
 int main(int argc, char *argv[])
 {
@@ -83,6 +210,14 @@ int main(int argc, char *argv[])
     parser.process(app);
     aboutData.processCommandLine(&parser);
 
+    installTerminationSignalHandlers(app);
+
+    // KDBusService::Unique forwards a launch to an existing owner. If a crash
+    // or a blocked event loop left that owner behind, the new instance would
+    // otherwise disappear without ever showing a window. Only a D-Bus owner
+    // that fails a Peer.Ping is terminated; a healthy instance is activated.
+    terminateUnresponsivePreviousInstance();
+
     // Single instance
     KDBusService service(KDBusService::Unique);
 
@@ -122,6 +257,8 @@ int main(int argc, char *argv[])
     }
 
     Miryu::MainWindow window(&backend);
+    QObject::connect(&app, &QCoreApplication::aboutToQuit,
+                     &window, &Miryu::MainWindow::prepareForQuit);
     window.show();
 
     // Load initial data after window is shown

@@ -259,14 +259,15 @@ MainWindow::MainWindow(Backend *backend, QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-    // Set the closing flag in case the window is deleted without going
-    // through closeEvent() (e.g. direct deleteLater call).
-    m_closing.store(true, std::memory_order_release);
+    // aboutToQuit normally runs this already. Keep the destructor as a safe
+    // fallback for direct deletion and initialization/teardown edge cases.
+    prepareForQuit();
 
     // Child QObjects are destroyed automatically by Qt's parent-child mechanism.
     //
-    // Targeted signal disconnection and async cleanup are performed in
-    // closeEvent() — see comments there for details.
+    // Targeted signal disconnection and async cleanup are performed by
+    // prepareForQuit(), which runs for closeEvent(), application quit and
+    // handled termination signals.
     //
     // We must NOT call blanket disconnect() here: KXmlGuiWindow needs its
     // internal signal connections (XML GUI factory, action collection,
@@ -778,7 +779,9 @@ void MainWindow::setupActions()
     connect(aboutAction, &QAction::triggered, this, &MainWindow::showAboutDialog);
     ac->addAction(QStringLiteral("about_miryu"), aboutAction);
 
-    QAction *quitAction = KStandardAction::quit(qApp, &QApplication::quit, this);
+    // Route File -> Quit through closeEvent() so it uses exactly the same
+    // pending-operation confirmation and cleanup as the window close button.
+    QAction *quitAction = KStandardAction::quit(this, &QWidget::close, this);
     ac->addAction(QStringLiteral("quit"), quitAction);
 
     // Note: the "Find" action (toolbar button + Edit menu entry) was removed
@@ -3019,14 +3022,38 @@ void MainWindow::closeEvent(QCloseEvent *event)
         }
     }
 
+    event->accept();
+
+    // Closing the window only hides it because WA_DeleteOnClose is disabled
+    // for this stack-allocated window. Explicitly quit so app.exec() returns
+    // and all stack objects release their D-Bus resources.
+    prepareForQuit();
+    QCoreApplication::quit();
+}
+
+void MainWindow::prepareForQuit()
+{
+    if (m_shutdownComplete)
+        return;
+    m_shutdownComplete = true;
+    m_closing.store(true, std::memory_order_release);
+
     // Stop update checker timer so it cannot fire during teardown.
     if (m_updateChecker)
         m_updateChecker->stop();
 
-    // Kill any running log process and wait briefly for it to exit.
-    if (m_logProcess && m_logProcess->state() != QProcess::NotRunning) {
-        m_logProcess->kill();
-        m_logProcess->waitForFinished(1000);
+    // Stop every non-detached child process before destroying its QProcess.
+    // Disconnect first because kill()/waitForFinished() can emit finished()
+    // synchronously; no callback should start more work during shutdown.
+    const auto processes = findChildren<QProcess *>();
+    for (QProcess *process : processes) {
+        process->disconnect();
+        if (process->state() != QProcess::NotRunning)
+            process->kill();
+    }
+    for (QProcess *process : processes) {
+        if (process->state() != QProcess::NotRunning)
+            process->waitForFinished(1000);
     }
 
     // --- Targeted signal disconnection ---
@@ -3093,20 +3120,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
     // NOTE: We intentionally do NOT call m_backend->client()->closeSession() here.
     // Backend outlives MainWindow and its own destructor handles session cleanup
-    // safely.  Closing the session from MainWindow could race with Backend's
+    // safely. Closing the session from MainWindow could race with Backend's
     // internal signal connections (Dnf5DaemonClient signals -> Backend lambdas)
     // during Backend's own cleanup path.
-
-    event->accept();
-
-    // Explicitly quit the application.  We cleared WA_DeleteOnClose so that
-    // Qt would not delete this stack-allocated window via deleteLater() (which
-    // caused the SEGV).  But without WA_DeleteOnClose, closing the window only
-    // hides it — Qt's lastWindowClosed mechanism may not fire reliably (hidden
-    // top-level windows, KDBusService, etc. can prevent it).  Calling quit()
-    // explicitly ensures app.exec() returns and stack objects are destroyed
-    // normally when main() returns.
-    QCoreApplication::quit();
 }
 
 }

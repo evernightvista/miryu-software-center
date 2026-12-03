@@ -54,6 +54,10 @@ public:
     explicit MainWindow(Backend *backend, QWidget *parent = nullptr);
     ~MainWindow();
 
+    // Idempotent cleanup for every exit path, including application quit and
+    // termination signals that do not deliver a QCloseEvent.
+    void prepareForQuit();
+
     void loadInitialData();
 
     // Install RPM files passed on the command line.
@@ -316,10 +320,10 @@ private:
 
     int m_currentPage = 0;
 
-    // Flag set at the start of closeEvent() to guard all async callbacks
-    // (QFutureWatcher, D-Bus signals, etc.) against accessing a partially
-    // destroyed MainWindow during teardown.
+    // Set while closing to guard all async callbacks (QFutureWatcher, D-Bus
+    // signal relays, etc.) against accessing a partially destroyed MainWindow.
     std::atomic<bool> m_closing{false};
+    bool m_shutdownComplete = false;
 };
 
 }

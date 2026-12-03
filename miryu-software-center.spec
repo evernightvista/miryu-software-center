@@ -4,7 +4,7 @@
 
 Name:           miryu-software-center
 Version:        45.0.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        A modern RPM and Linglong software center powered by dnf5daemon
 
 License:        GPL-3.0-or-later
@@ -81,6 +81,9 @@ install -Dm 644 data/evernight-vista.conf %{buildroot}/%{_datadir}/dnf5/suggest-
 %{_datadir}/polkit-1/rules.d/50-miryu-dnf5daemon.rules
 
 %changelog
+* Thu Dec 03 2026 KairikiFedora <13278297951@sina.cn> - 45.0.1-6
+- Fix BUG
+
 * Mon Nov 23 2026 KairikiFedora <13278297951@sina.cn> - 45.0.1-5
 - Add Appimage Manage Page
 
