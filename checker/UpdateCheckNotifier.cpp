@@ -5,6 +5,10 @@
 #include <QByteArray>
 #include <QDateTime>
 #include <QDebug>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonParseError>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QRegularExpression>
@@ -132,8 +136,10 @@ static QProcessEnvironment probeEnvironment()
 
 void UpdateCheckNotifier::runRpmProbe()
 {
-    // Required check command: `dnf5 check-update --refresh`.
-    // Exit code 100 = updates available, 0 = system up to date.
+    // Required check command: `dnf5 check-update --refresh --json`.
+    // JSON is used instead of parsing the coloured human-readable table: its
+    // obsoleting_packages entries contain the installed packages being
+    // replaced, which lets us exclude same-version reinstall candidates.
     m_rpmProcess = new QProcess(this);
     m_rpmProcess->setProcessEnvironment(probeEnvironment());
 
@@ -154,6 +160,7 @@ void UpdateCheckNotifier::runRpmProbe()
     m_rpmProcess->start(QStringLiteral("dnf5"), QStringList{
         QStringLiteral("check-update"),
         QStringLiteral("--refresh"),
+        QStringLiteral("--json"),
     });
 }
 
@@ -195,9 +202,10 @@ void UpdateCheckNotifier::onProbeFinished()
     if (process == m_rpmProcess) {
         const int exitCode = process->exitCode();
         if (process->exitStatus() == QProcess::NormalExit && (exitCode == 0 || exitCode == 100)) {
-            m_rpmResult.count = (exitCode == 100)
-                ? parseDnf5CheckUpdateOutput(stdoutData)
-                : 0;
+            // With --json, dnf5 prints the result and returns before raising
+            // its usual "updates available" exit code 100. Parse the JSON for
+            // both exit 0 and 100 instead of treating exit 0 as no updates.
+            m_rpmResult.count = parseDnf5CheckUpdateOutput(stdoutData);
             qInfo() << "dnf5 check-update finished, exit" << exitCode
                     << "updates:" << m_rpmResult.count;
         } else {
@@ -350,64 +358,55 @@ QByteArray UpdateCheckNotifier::stripAnsiEscapes(const QByteArray &data)
 }
 
 /**
- * Counts the update rows printed by `dnf5 check-update --refresh`.
+ * Counts updates in `dnf5 check-update --refresh --json` output.
  *
- * Output layout (libdnf5-cli/output/package_list_sections.cpp): section
- * headings ("Upgrades", "Obsoleting packages") on their own line, followed
- * by unnumbered rows "name.arch  evr  repository". In the "Obsoleting
- * packages" section the replaced (installed) packages are printed as extra
- * rows indented by four spaces. A leading "Last metadata expiration check: …"
- * banner may precede the table.
+ * dnf5 normalizes the section headings to lower-case JSON keys with
+ * underscores ("upgrades" and "obsoleting_packages"). Every obsoleting
+ * candidate contains an "obsoletes" array with the installed packages it
+ * replaces. If one of those packages has the same name, architecture and EVR
+ * as the candidate, the candidate is available for reinstall of the identical
+ * version (color_list_available_reinstall), not for upgrade, so it is excluded.
+ * A candidate that replaces a different package or a different version remains
+ * a genuine update.
  *
- * Only actual upgrades count: obsolete rows that merely list the installed
- * package being replaced are *not* updates. dnf5 even colours them with
- * color_list_available_reinstall ("available for reinstall"), so counting
- * them made the checker report reinstall candidates as pending updates.
- * Rows are therefore only counted inside the update sections and only when
- * they are not the indented obsoleted rows. Any other section heading (for
- * example a hypothetical "Available reinstall" section) ends the counting.
+ * Returns -1 when the output is not a valid JSON object, marking the RPM probe
+ * as failed instead of inventing an update count from unparsed text.
  */
 int UpdateCheckNotifier::parseDnf5CheckUpdateOutput(const QByteArray &output)
 {
-    const QStringList lines = QString::fromUtf8(stripAnsiEscapes(output))
-                                  .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-
-    int count = 0;
-    // Whether the current section lists packages that are actually updates.
-    bool inUpdateSection = false;
-    for (const QString &rawLine : lines) {
-        const QString line = rawLine.trimmed();
-        if (line.isEmpty())
-            continue;
-        if (line.startsWith(QStringLiteral("Last metadata expiration")))
-            continue;
-
-        const QStringList columns = line.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
-        // A package row has at least three columns: name.arch, evr, repo.
-        // name.arch tokens always contain a dot; the evr column starts with
-        // a digit (optionally "epoch:" prefixed). Headings never match both.
-        const bool isPackageRow = columns.size() >= 3
-            && columns.at(0).contains(QLatin1Char('.'))
-            && !columns.at(1).isEmpty() && columns.at(1).at(0).isDigit();
-
-        if (!isPackageRow) {
-            // Standalone line: a section heading. Afterwards only "Upgrades"
-            // and "Obsoleting packages" rows are updates; everything else
-            // (e.g. "Available reinstall") is ignored.
-            inUpdateSection = line == QLatin1String("Upgrades")
-                || line.startsWith(QLatin1String("Obsoleting packages"));
-            continue;
-        }
-
-        if (!inUpdateSection)
-            continue;
-        // Indented rows under "Obsoleting packages" are the installed
-        // packages being replaced — dnf5 marks them "available for
-        // reinstall", not as updates.
-        if (rawLine.startsWith(QLatin1Char(' ')) || rawLine.startsWith(QLatin1Char('\t')))
-            continue;
-        ++count;
+    QJsonParseError parseError;
+    const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !document.isObject()) {
+        qWarning() << "Cannot parse dnf5 check-update JSON:"
+                   << parseError.errorString();
+        return -1;
     }
+
+    const QJsonObject root = document.object();
+    int count = root.value(QLatin1String("upgrades")).toArray().size();
+
+    const QJsonArray obsoleting = root.value(QLatin1String("obsoleting_packages")).toArray();
+    for (const QJsonValue &value : obsoleting) {
+        const QJsonObject candidate = value.toObject();
+        const QString name = candidate.value(QLatin1String("name")).toString();
+        const QString arch = candidate.value(QLatin1String("arch")).toString();
+        const QString evr = candidate.value(QLatin1String("evr")).toString();
+
+        bool reinstallOnly = false;
+        const QJsonArray obsoletes = candidate.value(QLatin1String("obsoletes")).toArray();
+        for (const QJsonValue &obsoletedValue : obsoletes) {
+            const QJsonObject installed = obsoletedValue.toObject();
+            if (installed.value(QLatin1String("name")).toString() == name
+                && installed.value(QLatin1String("arch")).toString() == arch
+                && installed.value(QLatin1String("evr")).toString() == evr) {
+                reinstallOnly = true;
+                break;
+            }
+        }
+        if (!reinstallOnly)
+            ++count;
+    }
+
     return count;
 }
 

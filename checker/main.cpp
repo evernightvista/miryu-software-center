@@ -6,8 +6,8 @@
  * its own process so that notifications keep working while the software
  * center GUI is closed, and so the GUI never blocks on metadata refreshes.
  *
- * RPM updates are probed with `dnf5 check-update --refresh`, Flatpak updates
- * with `flatpak update` (run without a TTY, so flatpak aborts its own
+ * RPM updates are probed with `dnf5 check-update --refresh --json`, Flatpak
+ * updates with `flatpak update` (run without a TTY, so flatpak aborts its own
  * "Proceed with these changes?" prompt — strictly read-only).
  *
  * When updates are found, a desktop notification is shown:

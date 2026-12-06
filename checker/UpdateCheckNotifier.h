@@ -22,7 +22,7 @@ class NotifierItem;
  *
  * Two probes are executed concurrently, exactly as required:
  *
- *   - RPM updates:     `dnf5 check-update --refresh`
+ *   - RPM updates:     `dnf5 check-update --refresh --json`
  *   - Flatpak updates: `flatpak update`
  *
  * Both commands are run WITHOUT a controlling terminal. `flatpak update`
@@ -32,10 +32,11 @@ class NotifierItem;
  * (see flatpak's flatpak_yes_no_prompt()), so the check never installs
  * anything. The numbered rows of the summary table are counted instead.
  *
- * `dnf5 check-update` exits with code 100 when upgrades exist and prints
- * rows of the form "name.arch <version> <repository>", which are counted.
- * Obsoleted packages listed below an obsoleting package, as well as any
- * "available reinstall" entries, are not updates and are not counted.
+ * The RPM probe uses dnf5's JSON output. Obsoleting candidates whose name,
+ * architecture and EVR match an installed package they replace are reinstall
+ * candidates, not updates, and are not counted. dnf5 may return exit code 0
+ * for JSON output even when updates exist, so the JSON is always parsed after
+ * a successful exit (0 or 100).
  *
  * When at least one update is found, a KNotification is raised:
  *   "X RPM package(s) and/or Y Flatpak package(s) available for update"
