@@ -498,6 +498,31 @@ void MainWindow::setupUI()
         emptyLayout->addStretch();
 
         m_updatesStack->addWidget(emptyUpdatesPage);
+
+        // Shown while the RPM / Flatpak probes are still running. Without it
+        // the stack kept displaying the previous "You have installed all
+        // updates" placeholder during a check, which looked like the check had
+        // already finished with no results.
+        m_updatesCheckingPage = new QWidget;
+        auto *checkingLayout = new QVBoxLayout(m_updatesCheckingPage);
+        checkingLayout->setContentsMargins(24, 24, 24, 24);
+        checkingLayout->setSpacing(12);
+        checkingLayout->addStretch();
+
+        auto *checkingIcon = new QLabel;
+        checkingIcon->setAlignment(Qt::AlignCenter);
+        checkingIcon->setPixmap(QIcon::fromTheme(
+            QStringLiteral("mintupdate-checking"),
+            QIcon::fromTheme(QStringLiteral("system-software-update"))).pixmap(96, 96));
+        checkingLayout->addWidget(checkingIcon);
+
+        auto *checkingText = new QLabel(i18n("Checking for updates, this may take a while"));
+        checkingText->setAlignment(Qt::AlignCenter);
+        checkingText->setWordWrap(true);
+        checkingLayout->addWidget(checkingText);
+        checkingLayout->addStretch();
+
+        m_updatesStack->addWidget(m_updatesCheckingPage);
         layout->addWidget(m_updatesStack, 1);
 
         connect(m_updatesView, &PackageView::packageSelected, this, &MainWindow::onPackageSelected);
@@ -2153,6 +2178,10 @@ void MainWindow::onLoadUpdates(bool refreshMetadata)
     // not already running. Applying an update queue never forces a refresh.
     m_rpmUpdatesLoaded = false;
     m_flatpakUpdatesLoaded = !m_flatpakBackend->isAvailable();
+    // Show the "checking" placeholder instead of the stale result view: the
+    // Updates page must not claim "You have installed all updates" while the
+    // probes are still running.
+    m_updatesStack->setCurrentWidget(m_updatesCheckingPage);
     if (m_flatpakBackend->isAvailable())
         m_flatpakBackend->loadUpdatableApps();
     m_backend->loadUpdates(refreshMetadata);
@@ -2796,12 +2825,22 @@ void MainWindow::updateUpdatesView()
     }
     model->setPackages(displayUpdates);
 
-    m_updatesStack->setCurrentIndex(displayUpdates.isEmpty() ? 1 : 0);
+    // A check is still running until both probes reported. Keep the
+    // "checking" placeholder visible in that case — otherwise the RPM result
+    // (often empty) would flip the page to the "all updates installed"
+    // placeholder while the Flatpak/metadata probe is still in flight.
+    const bool checking = !m_rpmUpdatesLoaded || !m_flatpakUpdatesLoaded;
+    if (checking)
+        m_updatesStack->setCurrentWidget(m_updatesCheckingPage);
+    else
+        m_updatesStack->setCurrentIndex(displayUpdates.isEmpty() ? 1 : 0);
+
     // The badge counts everything the page lists, not just RPM updates.
     setUpdateCountLabel(m_rpmUpdates.size() + m_flatpakUpdates.size());
     // Only own the status text while the Updates page is visible: periodic
     // background checks must not rewrite the status bar of another page.
-    if (m_currentPage == 1) {
+    // While a probe is still running, keep "Checking for updates..." shown.
+    if (m_currentPage == 1 && !checking) {
         if (displayUpdates.isEmpty())
             m_statusLabel->clear();
         else

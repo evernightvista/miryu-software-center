@@ -354,9 +354,18 @@ QByteArray UpdateCheckNotifier::stripAnsiEscapes(const QByteArray &data)
  *
  * Output layout (libdnf5-cli/output/package_list_sections.cpp): section
  * headings ("Upgrades", "Obsoleting packages") on their own line, followed
- * by unnumbered rows "name.arch  evr  repository"; obsoleted packages are
- * indented by four spaces. A leading "Last metadata expiration check: …"
+ * by unnumbered rows "name.arch  evr  repository". In the "Obsoleting
+ * packages" section the replaced (installed) packages are printed as extra
+ * rows indented by four spaces. A leading "Last metadata expiration check: …"
  * banner may precede the table.
+ *
+ * Only actual upgrades count: obsolete rows that merely list the installed
+ * package being replaced are *not* updates. dnf5 even colours them with
+ * color_list_available_reinstall ("available for reinstall"), so counting
+ * them made the checker report reinstall candidates as pending updates.
+ * Rows are therefore only counted inside the update sections and only when
+ * they are not the indented obsoleted rows. Any other section heading (for
+ * example a hypothetical "Available reinstall" section) ends the counting.
  */
 int UpdateCheckNotifier::parseDnf5CheckUpdateOutput(const QByteArray &output)
 {
@@ -364,26 +373,40 @@ int UpdateCheckNotifier::parseDnf5CheckUpdateOutput(const QByteArray &output)
                                   .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
 
     int count = 0;
+    // Whether the current section lists packages that are actually updates.
+    bool inUpdateSection = false;
     for (const QString &rawLine : lines) {
         const QString line = rawLine.trimmed();
         if (line.isEmpty())
             continue;
         if (line.startsWith(QStringLiteral("Last metadata expiration")))
             continue;
-        if (line == QLatin1String("Upgrades") || line.startsWith(QLatin1String("Obsoleting packages")))
-            continue;
 
         const QStringList columns = line.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
         // A package row has at least three columns: name.arch, evr, repo.
-        if (columns.size() < 3)
-            continue;
         // name.arch tokens always contain a dot; the evr column starts with
         // a digit (optionally "epoch:" prefixed). Headings never match both.
-        if (!columns.at(0).contains(QLatin1Char('.')))
+        const bool isPackageRow = columns.size() >= 3
+            && columns.at(0).contains(QLatin1Char('.'))
+            && !columns.at(1).isEmpty() && columns.at(1).at(0).isDigit();
+
+        if (!isPackageRow) {
+            // Standalone line: a section heading. Afterwards only "Upgrades"
+            // and "Obsoleting packages" rows are updates; everything else
+            // (e.g. "Available reinstall") is ignored.
+            inUpdateSection = line == QLatin1String("Upgrades")
+                || line.startsWith(QLatin1String("Obsoleting packages"));
             continue;
-        const QString evr = columns.at(1);
-        if (!evr.isEmpty() && evr.at(0).isDigit())
-            ++count;
+        }
+
+        if (!inUpdateSection)
+            continue;
+        // Indented rows under "Obsoleting packages" are the installed
+        // packages being replaced — dnf5 marks them "available for
+        // reinstall", not as updates.
+        if (rawLine.startsWith(QLatin1Char(' ')) || rawLine.startsWith(QLatin1Char('\t')))
+            continue;
+        ++count;
     }
     return count;
 }

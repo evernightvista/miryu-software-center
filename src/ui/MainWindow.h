@@ -268,6 +268,7 @@ private:
     QWidget *m_updatesPage;
     PackageView *m_updatesView;
     QStackedWidget *m_updatesStack;
+    QWidget *m_updatesCheckingPage = nullptr;   // shown while the probes are running
     QPushButton *m_updatesApplyButton = nullptr; // Updates page "Apply" — same behaviour as m_applyButton
     QPushButton *m_selectAllUpdatesButton = nullptr;   // Updates page "Select All"
     QPushButton *m_deselectAllUpdatesButton = nullptr; // Updates page "Deselect All"

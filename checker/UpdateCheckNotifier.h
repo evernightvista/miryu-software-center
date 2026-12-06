@@ -34,6 +34,8 @@ class NotifierItem;
  *
  * `dnf5 check-update` exits with code 100 when upgrades exist and prints
  * rows of the form "name.arch <version> <repository>", which are counted.
+ * Obsoleted packages listed below an obsoleting package, as well as any
+ * "available reinstall" entries, are not updates and are not counted.
  *
  * When at least one update is found, a KNotification is raised:
  *   "X RPM package(s) and/or Y Flatpak package(s) available for update"
