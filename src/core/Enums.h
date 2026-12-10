@@ -71,15 +71,17 @@ enum class DownloadType {
 };
 Q_ENUM_NS(DownloadType)
 
-// Values are defined by libdnf5's TransactionItemAction and are sent
-// verbatim by dnf5daemon over D-Bus. Install starts at 1, not 0.
+// Values are defined by dnfdaemon::RpmTransactionItemActions and sent
+// verbatim by dnf5daemon over D-Bus. They differ from libdnf5's
+// TransactionItemAction values: in particular, ERASE is 1, not INSTALL.
 enum class TransactionActionType {
-    Unknown = 0,
-    Install = 1,
+    Unknown = -1,
+    Install = 0,
+    Remove = 1,
     Upgrade = 2,
     Downgrade = 3,
     Reinstall = 4,
-    Remove = 5,
+    Cleanup = 5,
     Replaced = 6,
     ReasonChange = 7,
     Enable = 8,
@@ -96,7 +98,8 @@ inline QString actionToString(TransactionActionType action)
     case TransactionActionType::Upgrade:    return i18n("Upgrading");
     case TransactionActionType::Downgrade:  return i18n("Downgrading");
     case TransactionActionType::Reinstall:  return i18n("Reinstalling");
-    case TransactionActionType::Remove:     return i18n("Removing");
+    case TransactionActionType::Remove:
+    case TransactionActionType::Cleanup:    return i18n("Removing");
     case TransactionActionType::Replaced:   return i18n("Replacing");
     case TransactionActionType::ReasonChange: return i18n("Changing reason for");
     case TransactionActionType::Enable:     return i18n("Enabling");

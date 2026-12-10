@@ -8,6 +8,15 @@ namespace Miryu {
 
 namespace {
 
+bool reportsAlreadyInstalled(const QStringList &problems)
+{
+    for (const QString &problem : problems) {
+        if (problem.contains(QStringLiteral("already installed"), Qt::CaseInsensitive))
+            return true;
+    }
+    return false;
+}
+
 bool transactionRequiresOffline(const QVariantList &transactionItems)
 {
     for (const auto &item : transactionItems) {
@@ -365,6 +374,39 @@ TransactionResult TransactionManager::buildResult(const QVariantList &transactio
     return result;
 }
 
+Dnf5DaemonClient::ResolveResult TransactionManager::resolveWithLocalReinstallFallback(
+    const QList<Package> &packages, const TransactionOptions &opts, bool allowErasing)
+{
+    auto resolveResult = m_client->resolve(allowErasing);
+    if (opts.command != TransactionCommand::IsFile || !resolveResult.success)
+        return resolveResult;
+
+    // Installing a local RPM that is already installed at the same NEVRA
+    // resolves successfully but produces no transaction items. Resolve that
+    // exact file again as a reinstall so the confirmation dialog shows the
+    // Reinstall action instead of reporting an empty / failed transaction.
+    const TransactionResult installResult =
+        buildResult(resolveResult.transactionItems, resolveResult.resultCode);
+    if (!installResult.completed || !installResult.data.isEmpty()
+        || !reportsAlreadyInstalled(installResult.problems))
+        return resolveResult;
+
+    QStringList rpmFiles;
+    for (const auto &pkg : packages)
+        rpmFiles.append(pkg.name);
+
+    m_client->resetGoal();
+    if (rpmFiles.isEmpty() || !m_client->reinstall(rpmFiles)) {
+        const QString error = m_client->lastError();
+        resolveResult.transactionItems.clear();
+        resolveResult.resultCode = 2;
+        resolveResult.success = false;
+        resolveResult.error = error.isEmpty() ? i18n("Failed to prepare transaction") : error;
+        return resolveResult;
+    }
+    return m_client->resolve(allowErasing);
+}
+
 TransactionResult TransactionManager::buildTransaction(const QList<Package> &packages, const TransactionOptions &opts)
 {
     TransactionResult result;
@@ -413,7 +455,7 @@ TransactionResult TransactionManager::buildTransaction(const QList<Package> &pac
             allowErasing = true;
     }
 
-    auto resolveResult = m_client->resolve(allowErasing);
+    auto resolveResult = resolveWithLocalReinstallFallback(packages, opts, allowErasing);
     if (!resolveResult.success) {
         result.problems = m_client->getTransactionProblemsString();
         if (hasBrokenDependencyProblems(result.problems)) {
@@ -470,7 +512,7 @@ TransactionResult TransactionManager::runTransaction(const TransactionOptions &o
             allowErasing = true;
     }
 
-    auto resolveResult = m_client->resolve(allowErasing);
+    auto resolveResult = resolveWithLocalReinstallFallback(m_lastTransaction, opts, allowErasing);
     if (!resolveResult.success) {
         result.problems = m_client->getTransactionProblemsString();
         if (hasBrokenDependencyProblems(result.problems)) {

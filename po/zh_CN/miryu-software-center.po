@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: miryu\n"
 "Report-Msgid-Bugs-To: https://github.com/miryugaming/miryu-software-center/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 12:40+0800\n"
-"PO-Revision-Date: 2026-11-23 12:30+0800\n"
+"POT-Creation-Date: 2026-12-10 09:04+0800\n"
+"PO-Revision-Date: 2026-12-10 09:04+0800\n"
 "Last-Translator: KairikiFedora <kairiki@evernightfedora.org>\n"
 "Language-Team: Simplified Chinese <kairiki@evernightfedora.org>\n"
 "Language: zh_CN\n"
@@ -17,6 +17,93 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: checker/NotifierItem.cpp:19 src/main.cpp:162
+msgid "Miryu Software Center"
+msgstr "Miryu 软件中心"
+
+#: checker/NotifierItem.cpp:21
+msgid "Updates Available"
+msgstr "有可用更新"
+
+# System tray entry of miryu-software-check + "--update" option
+#: checker/NotifierItem.cpp:38
+msgid "Open Miryu Software Center"
+msgstr "打开 Miryu 软件中心"
+
+#: checker/NotifierItem.cpp:47
+msgid "Start Updates"
+msgstr "开始更新"
+
+#: checker/NotifierItem.cpp:64
+msgid "Quit"
+msgstr "退出"
+
+#: checker/UpdateCheckNotifier.cpp:268
+msgid "%1 RPM package(s) and/or %2 Flatpak package(s) available for update"
+msgstr "%1个RPM软件包和%2个Flatpak软件包更新可用"
+
+#: checker/UpdateCheckNotifier.cpp:271
+msgid "%1 RPM package(s) available for update"
+msgstr "%1个RPM软件包更新可用"
+
+#: checker/UpdateCheckNotifier.cpp:273
+msgid "%1 Flatpak package(s) available for update"
+msgstr "%1个Flatpak软件包更新可用"
+
+#: checker/UpdateCheckNotifier.cpp:300
+msgid "View Updates"
+msgstr "查看更新"
+
+#: checker/main.cpp:47 checker/main.cpp:54
+msgid "Miryu Update Checker"
+msgstr "Miryu 更新检查器"
+
+#: checker/main.cpp:56
+msgid "Checks for available RPM and Flatpak updates and notifies the user."
+msgstr "检查可用的 RPM 和 Flatpak 更新并通知用户。"
+
+#: checker/main.cpp:66
+msgid "Delay checking for updates by N seconds"
+msgstr "延迟 N 秒后检查更新"
+
+#: checker/main.cpp:73
+msgid "Check immediately and ignore the configured notification interval"
+msgstr "立即检查并忽略已配置的通知间隔"
+
+#: checker/main.cpp:78
+msgid "Replace an existing instance"
+msgstr "替换现有实例"
+
+#: src/core/AppImageManager.cpp:222
+msgid ""
+"The AppImage file no longer exists:\n"
+"%1"
+msgstr ""
+"AppImage 文件已不存在：\n"
+"%1"
+
+#: src/core/AppImageManager.cpp:235
+msgid "Failed to launch \"%1\"."
+msgstr "无法启动“%1”。"
+
+#: src/core/AppImageManager.cpp:249
+msgid ""
+"miryu-app-launcher-cli was not found, so the AppImage integration could not "
+"be removed."
+msgstr "未找到 miryu-app-launcher-cli，无法移除 AppImage 集成。"
+
+#: src/core/AppImageManager.cpp:264
+msgid "Failed to remove \"%1\": %2"
+msgstr "无法卸载“%1”：%2"
+
+#: src/core/AppImageManager.cpp:277
+msgid "Removed \"%1\"."
+msgstr "已卸载“%1”。"
+
+#: src/core/AppImageManager.cpp:281
+msgid "Failed to remove \"%1\"."
+msgstr "无法卸载“%1”。"
 
 #: src/core/Backend.cpp:32
 msgid "scriptlet %1"
@@ -172,83 +259,6 @@ msgstr "无法连接到系统 D-Bus。D-Bus 系统总线是否正在运行？"
 msgid "Failed to open dnf5daemon session (no error details available)"
 msgstr "无法打开 dnf5daemon 会话（无可用的错误详情）"
 
-#: src/core/Enums.h:94 src/core/Enums.h:106 src/ui/ProgressDialog.cpp:54
-msgid "Processing"
-msgstr "处理中"
-
-#: src/core/Enums.h:95
-msgid "Installing"
-msgstr "正在安装"
-
-#: src/core/Enums.h:96
-msgid "Upgrading"
-msgstr "正在升级"
-
-#: src/core/Enums.h:97
-msgid "Downgrading"
-msgstr "正在降级"
-
-#: src/core/Enums.h:98
-msgid "Reinstalling"
-msgstr "正在重新安装"
-
-#: src/core/Enums.h:99
-msgid "Removing"
-msgstr "正在移除"
-
-#: src/core/Enums.h:100
-msgid "Replacing"
-msgstr "正在替换"
-
-#: src/core/Enums.h:101
-msgid "Changing reason for"
-msgstr "修改软件包原因"
-
-#: src/core/Enums.h:102
-msgid "Enabling"
-msgstr "启用中"
-
-#: src/core/Enums.h:103
-msgid "Disabling"
-msgstr "禁用中"
-
-#: src/core/Enums.h:104
-msgid "Resetting"
-msgstr "重置中"
-
-#: src/core/TransactionManager.cpp:253
-msgid "Transaction resolving failed"
-msgstr "事务解析失败"
-
-#: src/core/TransactionManager.cpp:361 src/core/TransactionManager.cpp:422
-#: src/core/TransactionManager.cpp:479 src/core/TransactionManager.cpp:570
-msgid ""
-"Dependencies not resolved. Please resolve the dependency issues and try "
-"updating again."
-msgstr "依赖未解决。请解决依赖关系问题后再次尝试更新。"
-
-#: src/core/TransactionManager.cpp:441 src/core/TransactionManager.cpp:583
-msgid ""
-"The transaction resolved to no changes. The requested packages may already "
-"be up to date or could not be matched against installed packages."
-msgstr ""
-"事务未产生任何更改。请求的软件包可能已是最新版本，或无法与已安装的软件包匹"
-"配。"
-
-#: src/core/TransactionManager.cpp:538
-msgid "Transaction execution failed"
-msgstr "事务执行失败"
-
-#: src/core/TransactionManager.cpp:598
-msgid ""
-"The connection to dnf5daemon-server was interrupted while preparing the "
-"transaction. Please try again."
-msgstr "准备事务时与 dnf5daemon-server 的连接中断，请重试。"
-
-#: src/core/TransactionManager.cpp:601
-msgid "Failed to prepare transaction"
-msgstr "准备事务失败"
-
 #: src/core/Dnf5DaemonClient.cpp:62
 msgid ""
 "The connection to the system D-Bus / dnf5daemon-server was lost (\"%1\"). "
@@ -335,129 +345,172 @@ msgid ""
 "The dnf5daemon-server did not confirm the transaction. Please try again."
 msgstr "dnf5daemon-server 未确认该事务，请重试。"
 
-#: src/core/AppImageManager.cpp:222
+#: src/core/Enums.h:96 src/core/Enums.h:109 src/ui/ProgressDialog.cpp:54
+msgid "Processing"
+msgstr "处理中"
+
+#: src/core/Enums.h:97
+msgid "Installing"
+msgstr "正在安装"
+
+#: src/core/Enums.h:98
+msgid "Upgrading"
+msgstr "正在升级"
+
+#: src/core/Enums.h:99
+msgid "Downgrading"
+msgstr "正在降级"
+
+#: src/core/Enums.h:100
+msgid "Reinstalling"
+msgstr "正在重新安装"
+
+#: src/core/Enums.h:102
+msgid "Removing"
+msgstr "正在卸载"
+
+#: src/core/Enums.h:103
+msgid "Replacing"
+msgstr "正在替换"
+
+#: src/core/Enums.h:104
+msgid "Changing reason for"
+msgstr "修改软件包原因"
+
+#: src/core/Enums.h:105
+msgid "Enabling"
+msgstr "启用中"
+
+#: src/core/Enums.h:106
+msgid "Disabling"
+msgstr "禁用中"
+
+#: src/core/Enums.h:107
+msgid "Resetting"
+msgstr "重置中"
+
+#: src/core/TransactionManager.cpp:253
+msgid "Transaction resolving failed"
+msgstr "事务解析失败"
+
+#: src/core/TransactionManager.cpp:361 src/core/TransactionManager.cpp:422
+#: src/core/TransactionManager.cpp:479 src/core/TransactionManager.cpp:570
 msgid ""
-"The AppImage file no longer exists:\n"
-"%1"
+"Dependencies not resolved. Please resolve the dependency issues and try "
+"updating again."
+msgstr "依赖未解决。请解决依赖关系问题后再次尝试更新。"
+
+#: src/core/TransactionManager.cpp:441 src/core/TransactionManager.cpp:583
+msgid ""
+"The transaction resolved to no changes. The requested packages may already "
+"be up to date or could not be matched against installed packages."
 msgstr ""
-"AppImage 文件已不存在：\n"
-"%1"
+"事务未产生任何更改。请求的软件包可能已是最新版本，或无法与已安装的软件包匹"
+"配。"
 
-#: src/core/AppImageManager.cpp:235
-msgid "Failed to launch \"%1\"."
-msgstr "无法启动“%1”。"
+#: src/core/TransactionManager.cpp:538
+msgid "Transaction execution failed"
+msgstr "事务执行失败"
 
-#: src/core/AppImageManager.cpp:249
+#: src/core/TransactionManager.cpp:598
 msgid ""
-"miryu-app-launcher-cli was not found, so the AppImage integration could not "
-"be removed."
-msgstr "未找到 miryu-app-launcher-cli，无法移除 AppImage 集成。"
+"The connection to dnf5daemon-server was interrupted while preparing the "
+"transaction. Please try again."
+msgstr "准备事务时与 dnf5daemon-server 的连接中断，请重试。"
 
-#: src/core/AppImageManager.cpp:264
-msgid "Failed to remove \"%1\": %2"
-msgstr "无法移除“%1”：%2"
+#: src/core/TransactionManager.cpp:601
+msgid "Failed to prepare transaction"
+msgstr "准备事务失败"
 
-#: src/core/AppImageManager.cpp:277
-msgid "Removed \"%1\"."
-msgstr "已移除“%1”。"
-
-#: src/core/AppImageManager.cpp:281
-msgid "Failed to remove \"%1\"."
-msgstr "无法移除“%1”。"
-
-#: src/ui/AppImagePage.cpp:129
-msgid "Search integrated AppImages..."
-msgstr "搜索已集成的 AppImage..."
-
-#: src/ui/AppImagePage.cpp:136 src/ui/FlatpakPage.cpp:627
-#: src/ui/FlatpakPage.cpp:763
-msgid "Run"
-msgstr "运行"
-
-#: src/ui/AppImagePage.cpp:137
-msgid "Launch the selected AppImage"
-msgstr "启动选中的 AppImage"
-
-#: src/ui/AppImagePage.cpp:142 src/ui/AppImagePage.cpp:272
-#: src/ui/FlatpakPage.cpp:619 src/ui/FlatpakPage.cpp:748
-#: src/ui/FlatpakPage.cpp:780 src/ui/FlatpakPage.cpp:851
-#: src/ui/FlatpakPage.cpp:1155 src/ui/FlatpakPage.cpp:1171
-msgid "Uninstall"
-msgstr "卸载"
-
-#: src/ui/AppImagePage.cpp:143
-msgid "Remove the selected AppImage integration"
-msgstr "移除选中 AppImage 的集成"
-
-#: src/ui/AppImagePage.cpp:212
+#: src/main.cpp:164
 msgid ""
-"No integrated AppImages were found. Integrate AppImages with Miryu App "
-"Launcher first."
-msgstr "未找到已集成的 AppImage。请先使用 Miryu App Launcher 集成 AppImage。"
-
-#: src/ui/AppImagePage.cpp:214
-msgid "No AppImages match the search."
-msgstr "没有与搜索匹配的 AppImage。"
-
-#: src/ui/AppImagePage.cpp:217
-msgid "%1 integrated AppImage"
-msgid_plural "%1 integrated AppImages"
-msgstr[0] "已集成 AppImage：%1 个"
-
-#: src/ui/AppImagePage.cpp:254
-msgid "Run AppImage"
-msgstr "运行 AppImage"
-
-#: src/ui/AppImagePage.cpp:256
-msgid "Started \"%1\"."
-msgstr "已启动“%1”。"
-
-#: src/ui/AppImagePage.cpp:270
-msgid "Remove the desktop integration for \"%1\" and delete the AppImage file?"
-msgstr "是否移除“%1”的桌面集成并删除 AppImage 文件？"
-
-#: src/ui/AppImagePage.cpp:271 src/ui/AppImagePage.cpp:289
-msgid "Uninstall AppImage"
-msgstr "卸载 AppImage"
-
-#: src/ui/AppImagePage.cpp:278
-msgid "Removing \"%1\"..."
-msgstr "正在移除“%1”..."
-
-# Standalone update checker (miryu-software-check) + File menu entry
-#: src/ui/UpdateNotifySettingsDialog.cpp:37
-#: src/ui/UpdateNotifySettingsDialog.cpp:44 src/ui/MainWindow.cpp:795
-msgid "Check Update Frequency Settings"
-msgstr "检查更新频率设置"
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:52
-msgid "Daily"
-msgstr "每天"
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:54
-msgid "Weekly"
-msgstr "每周"
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:56
-msgid "Monthly"
-msgstr "每月"
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:58
-msgid "Never"
-msgstr "不通知"
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:60
-msgid "Update Notification Frequency"
-msgstr "检查更新通知频率"
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:67
-msgid ""
-"How often miryu-software-check may notify you about available updates.\n"
-"The change takes effect the next time the update checker runs (e.g. at "
-"login)."
+"A modern RPM package manager powered by dnf5daemon, built with Qt6 and KDE "
+"Frameworks 6."
 msgstr ""
-"miryu-software-check 向您通知可用更新的频率。\n"
-"更改将在更新检查器下次运行时生效（例如登录时）。"
+"基于 dnf5daemon 的现代 RPM 软件包管理器，使用 Qt6 和 KDE Frameworks 6 构建。"
+
+#: src/main.cpp:192
+msgid "Install the specified RPM file(s)"
+msgstr "安装指定的 RPM 文件"
+
+#: src/main.cpp:198
+msgid "Open the updates page and start updating"
+msgstr "打开更新页面并开始更新"
+
+#: src/main.cpp:204
+msgid "Open the updates page"
+msgstr "打开更新页面"
+
+#: src/main.cpp:208
+msgid "RPM package files to install"
+msgstr "要安装的 RPM 软件包文件"
+
+#: src/main.cpp:246
+msgid ""
+"Failed to connect to dnf5daemon-server.\n"
+"\n"
+"Please ensure the dnf5daemon-server service is running:\n"
+"\n"
+"  systemctl start dnf5daemon-server\n"
+"\n"
+"If you don't have it installed, install it with:\n"
+"  dnf install dnf5daemon-server"
+msgstr ""
+"连接 dnf5daemon-server 失败。\n"
+"\n"
+"请确保 dnf5daemon-server 服务正在运行：\n"
+"\n"
+"  systemctl start dnf5daemon-server\n"
+"\n"
+"如果未安装，请使用以下命令安装：\n"
+"  dnf install dnf5daemon-server"
+
+#: src/main.cpp:252
+msgid "D-Bus error details:"
+msgstr "D-Bus 错误详情："
+
+#: src/main.cpp:255
+msgid "Connection Error"
+msgstr "连接错误"
+
+#: src/models/PackageModel.cpp:176 src/models/QueueModel.cpp:165
+#: src/ui/FlatpakPage.cpp:323 src/ui/FlatpakPage.cpp:614
+#: src/ui/FlatpakPage.cpp:858 src/ui/FlatpakPage.cpp:1152
+#: src/ui/FlatpakPage.cpp:1169 src/ui/PackageInfoWidget.cpp:93
+#: src/ui/TransactionResultDialog.cpp:155
+msgid "Install"
+msgstr "安装"
+
+#: src/models/PackageModel.cpp:177 src/models/QueueModel.cpp:166
+#: src/ui/FlatpakPage.cpp:317 src/ui/FlatpakPage.cpp:623
+#: src/ui/FlatpakPage.cpp:771 src/ui/FlatpakPage.cpp:1158
+#: src/ui/FlatpakPage.cpp:1173 src/ui/PackageInfoWidget.cpp:96
+#: src/ui/TransactionResultDialog.cpp:277
+msgid "Update"
+msgstr "更新"
+
+#: src/models/PackageModel.cpp:178 src/models/QueueModel.cpp:167
+#: src/ui/MainWindow.cpp:559 src/ui/PackageInfoWidget.cpp:95
+#: src/ui/QueueView.cpp:183 src/ui/TransactionResultDialog.cpp:159
+msgid "Remove"
+msgstr "移除"
+
+#: src/models/PackageModel.cpp:179 src/models/QueueModel.cpp:168
+#: src/ui/PackageInfoWidget.cpp:97 src/ui/QueueView.cpp:171
+#: src/ui/TransactionResultDialog.cpp:157
+msgid "Downgrade"
+msgstr "降级"
+
+#: src/models/PackageModel.cpp:180 src/models/QueueModel.cpp:169
+#: src/ui/PackageInfoWidget.cpp:94 src/ui/QueueView.cpp:163
+#: src/ui/TransactionResultDialog.cpp:158
+msgid "Reinstall"
+msgstr "重新安装"
+
+#: src/models/PackageModel.cpp:181 src/models/QueueModel.cpp:170
+#: src/ui/AdvancedOpsDialog.cpp:271
+msgid "Sync"
+msgstr "同步"
 
 #: src/ui/AdvancedOpsDialog.cpp:84 src/ui/AdvancedOpsDialog.cpp:92
 #: src/ui/MainWindow.cpp:788
@@ -538,8 +591,8 @@ msgid ""
 "repositories. Continue?"
 msgstr "这将下载并重建所有已启用仓库的元数据缓存。是否继续？"
 
-#: src/ui/AdvancedOpsDialog.cpp:251 src/ui/MainWindow.cpp:767
-#: src/ui/FlatpakPage.cpp:472 src/ui/FlatpakPage.cpp:529
+#: src/ui/AdvancedOpsDialog.cpp:251 src/ui/FlatpakPage.cpp:472
+#: src/ui/FlatpakPage.cpp:529 src/ui/MainWindow.cpp:767
 msgid "Refresh"
 msgstr "刷新"
 
@@ -548,11 +601,6 @@ msgid ""
 "This will synchronise all installed packages to the latest version available "
 "in the repositories. Continue?"
 msgstr "这将把所有已安装的软件包同步到仓库中可用的最新版本。是否继续？"
-
-#: src/ui/AdvancedOpsDialog.cpp:271 src/models/QueueModel.cpp:170
-#: src/models/PackageModel.cpp:181
-msgid "Sync"
-msgstr "同步"
 
 #: src/ui/AdvancedOpsDialog.cpp:289
 msgid "Please enter a target Fedora version."
@@ -666,14 +714,995 @@ msgstr ""
 msgid "Command Start Failed"
 msgstr "命令启动失败"
 
+#: src/ui/AppImagePage.cpp:129
+msgid "Search integrated AppImages..."
+msgstr "搜索已集成的 AppImage..."
+
+#: src/ui/AppImagePage.cpp:136 src/ui/FlatpakPage.cpp:627
+#: src/ui/FlatpakPage.cpp:763
+msgid "Run"
+msgstr "运行"
+
+#: src/ui/AppImagePage.cpp:137
+msgid "Launch the selected AppImage"
+msgstr "启动选中的 AppImage"
+
+#: src/ui/AppImagePage.cpp:142 src/ui/AppImagePage.cpp:272
+#: src/ui/FlatpakPage.cpp:619 src/ui/FlatpakPage.cpp:748
+#: src/ui/FlatpakPage.cpp:780 src/ui/FlatpakPage.cpp:851
+#: src/ui/FlatpakPage.cpp:1155 src/ui/FlatpakPage.cpp:1171
+msgid "Uninstall"
+msgstr "卸载"
+
+#: src/ui/AppImagePage.cpp:143
+msgid "Remove the selected AppImage integration"
+msgstr "移除选中 AppImage 的集成"
+
+#: src/ui/AppImagePage.cpp:212
+msgid ""
+"No integrated AppImages were found. Integrate AppImages with Miryu App "
+"Launcher first."
+msgstr "未找到已集成的 AppImage。请先使用 Miryu App Launcher 集成 AppImage。"
+
+#: src/ui/AppImagePage.cpp:214
+msgid "No AppImages match the search."
+msgstr "没有与搜索匹配的 AppImage。"
+
+#: src/ui/AppImagePage.cpp:217
+msgid "%1 integrated AppImage"
+msgid_plural "%1 integrated AppImages"
+msgstr[0] "已集成 AppImage：%1 个"
+
+#: src/ui/AppImagePage.cpp:254
+msgid "Run AppImage"
+msgstr "运行 AppImage"
+
+#: src/ui/AppImagePage.cpp:256
+msgid "Started \"%1\"."
+msgstr "已启动“%1”。"
+
+#: src/ui/AppImagePage.cpp:270
+msgid "Remove the desktop integration for \"%1\" and delete the AppImage file?"
+msgstr "是否移除“%1”的桌面集成并删除 AppImage 文件？"
+
+#: src/ui/AppImagePage.cpp:271 src/ui/AppImagePage.cpp:289
+msgid "Uninstall AppImage"
+msgstr "卸载 AppImage"
+
+#: src/ui/AppImagePage.cpp:278
+msgid "Removing \"%1\"..."
+msgstr "正在卸载“%1”..."
+
+#: src/ui/FlatpakPage.cpp:320 src/ui/MainWindow.cpp:317
+#: src/ui/PackageInfoWidget.cpp:201
+msgid "Installed"
+msgstr "已安装"
+
+#: src/ui/FlatpakPage.cpp:395
+msgid "Flatpak Apps"
+msgstr "Flatpak 应用"
+
+#: src/ui/FlatpakPage.cpp:399
+msgid "Flatpak Store"
+msgstr "Flatpak 商店"
+
+#: src/ui/FlatpakPage.cpp:434 src/ui/MainWindow.cpp:1073
+#: src/ui/MainWindow.cpp:1513
+msgid "Loading..."
+msgstr "加载中..."
+
+#: src/ui/FlatpakPage.cpp:460
+msgid "Filter installed Flatpak apps..."
+msgstr "筛选已安装 Flatpak 应用..."
+
+#: src/ui/FlatpakPage.cpp:467
+msgid "Uninstall Selected"
+msgstr "卸载选中"
+
+#: src/ui/FlatpakPage.cpp:513
+msgid "Search Flatpak store..."
+msgstr "搜索 Flatpak 商店..."
+
+#: src/ui/FlatpakPage.cpp:519 src/ui/FlatpakPage.cpp:1040
+msgid "All Remotes"
+msgstr "所有远程源"
+
+#: src/ui/FlatpakPage.cpp:524 src/ui/FlatpakPage.cpp:1221
+msgid "Install Selected"
+msgstr "安装选中"
+
+#: src/ui/FlatpakPage.cpp:657 src/ui/MainWindow.cpp:327
+#: src/ui/PackageInfoWidget.cpp:136
+msgid "Description"
+msgstr "描述"
+
+#: src/ui/FlatpakPage.cpp:669
+msgid "Back to List"
+msgstr "返回列表"
+
+#: src/ui/FlatpakPage.cpp:707 src/ui/FlatpakPage.cpp:995
+msgid "Loading installed Flatpak apps..."
+msgstr "加载已安装 Flatpak 应用..."
+
+#: src/ui/FlatpakPage.cpp:711
+msgid "Search the Flatpak store"
+msgstr "搜索 Flatpak 商店"
+
+#: src/ui/FlatpakPage.cpp:735 src/ui/FlatpakPage.cpp:1073
+#: src/ui/MainWindow.cpp:2746
+msgid "%1 result"
+msgid_plural "%1 results"
+msgstr[0] "%1 个结果"
+
+#: src/ui/FlatpakPage.cpp:747
+msgid "Do you want to keep the data for %1 or permanently delete it?"
+msgstr "要对 %1 保留数据还是彻底删除数据？"
+
+#: src/ui/FlatpakPage.cpp:748
+msgid "Delete Files"
+msgstr "删除文件"
+
+#: src/ui/FlatpakPage.cpp:748
+msgid "Keep Files"
+msgstr "保留文件"
+
+#: src/ui/FlatpakPage.cpp:796
+msgid "Loading popular Flatpak apps..."
+msgstr "正在加载热门 Flatpak 应用..."
+
+#: src/ui/FlatpakPage.cpp:811
+msgid "Searching for '%1'..."
+msgstr "搜索 '%1' 中..."
+
+#: src/ui/FlatpakPage.cpp:896
+msgid "Application ID: %1"
+msgstr "应用 ID: %1"
+
+#: src/ui/FlatpakPage.cpp:897
+msgid "Version: %1"
+msgstr "版本: %1"
+
+#: src/ui/FlatpakPage.cpp:898
+msgid "Branch: %1"
+msgstr "分支: %1"
+
+#: src/ui/FlatpakPage.cpp:899 src/ui/FlatpakPage.cpp:1032
+msgid "Remote: %1"
+msgstr "远程源: %1"
+
+#: src/ui/FlatpakPage.cpp:900
+msgid "Installation: %1"
+msgstr "安装类型: %1"
+
+#: src/ui/FlatpakPage.cpp:902
+msgid "Size: %1"
+msgstr "大小: %1"
+
+#: src/ui/FlatpakPage.cpp:907 src/ui/PackageInfoWidget.cpp:228
+msgid "<i>No description available.</i>"
+msgstr "<i>暂无描述。</i>"
+
+#: src/ui/FlatpakPage.cpp:942
+msgid "Installing..."
+msgstr "安装中..."
+
+#: src/ui/FlatpakPage.cpp:957
+msgid "Uninstalling..."
+msgstr "卸载中..."
+
+#: src/ui/FlatpakPage.cpp:970
+msgid "Updating..."
+msgstr "更新中..."
+
+#: src/ui/FlatpakPage.cpp:1019
+msgid "%1 app installed, %2 update available"
+msgid_plural "%1 apps installed, %2 updates available"
+msgstr[0] "已安装 %1 个应用，%2 个更新可用"
+
+#: src/ui/FlatpakPage.cpp:1023
+msgid "%1 app installed"
+msgid_plural "%1 apps installed"
+msgstr[0] "已安装 %1 个应用"
+
+#: src/ui/FlatpakPage.cpp:1102
+msgid "Popular Flatpak apps: %1"
+msgstr "热门 Flatpak 应用：%1"
+
+#: src/ui/FlatpakPage.cpp:1111
+msgid "Operation: %1"
+msgstr "操作: %1"
+
+#: src/ui/FlatpakPage.cpp:1166
+msgid "Operation failed."
+msgstr "操作失败。"
+
+#: src/ui/FlatpakPage.cpp:1176
+msgid "Flatpak Operation Error"
+msgstr "Flatpak 操作错误"
+
+#: src/ui/FlatpakPage.cpp:1183 src/ui/MainWindow.cpp:2953
+#: src/ui/MainWindow.cpp:2954 src/ui/RepoView.cpp:145
+msgid "Error"
+msgstr "错误"
+
+#: src/ui/FlatpakPage.cpp:1184
+msgid "Flatpak Error"
+msgstr "Flatpak 错误"
+
+#: src/ui/FlatpakPage.cpp:1220
+msgid "Install %1 selected Flatpak application?"
+msgid_plural "Install %1 selected Flatpak applications?"
+msgstr[0] "安装选中的 %1 个 Flatpak 应用？"
+
+#: src/ui/FlatpakPage.cpp:1221 src/ui/MainWindow.cpp:2082
+#: src/ui/MainWindow.cpp:2090 src/ui/MainWindow.cpp:3056
+#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
+msgid "No"
+msgstr "否"
+
+#: src/ui/FlatpakPage.cpp:1221 src/ui/MainWindow.cpp:2082
+#: src/ui/MainWindow.cpp:2090 src/ui/MainWindow.cpp:3056
+#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
+msgid "Yes"
+msgstr "是"
+
+#: src/ui/FlatpakPage.cpp:1227
+msgid "Installing %1 application..."
+msgid_plural "Installing %1 applications..."
+msgstr[0] "正在安装 %1 个应用..."
+
+#: src/ui/FlatpakPage.cpp:1252
+msgid "Uninstalling %1 application..."
+msgid_plural "Uninstalling %1 applications..."
+msgstr[0] "正在卸载 %1 个应用..."
+
+#: src/ui/MainWindow.cpp:301
+msgid "Search packages..."
+msgstr "搜索软件包..."
+
+#: src/ui/MainWindow.cpp:316
+msgid "All"
+msgstr "全部"
+
+#: src/ui/MainWindow.cpp:318 src/ui/PackageInfoWidget.cpp:204
+msgid "Available"
+msgstr "可用"
+
+#: src/ui/MainWindow.cpp:319 src/ui/MainWindow.cpp:693
+#: src/ui/MainWindow.cpp:866
+msgid "Updates"
+msgstr "更新"
+
+#: src/ui/MainWindow.cpp:320
+msgid "Upgradable"
+msgstr "可升级"
+
+#: src/ui/MainWindow.cpp:324
+msgid "All Fields"
+msgstr "所有字段"
+
+#: src/ui/MainWindow.cpp:325
+msgid "Name"
+msgstr "名称"
+
+#: src/ui/MainWindow.cpp:326
+msgid "Summary"
+msgstr "摘要"
+
+#: src/ui/MainWindow.cpp:334 src/ui/MainWindow.cpp:466
+#: src/ui/MainWindow.cpp:557 src/ui/TransactionResultDialog.cpp:355
+msgid "Apply"
+msgstr "应用"
+
+#: src/ui/MainWindow.cpp:335 src/ui/MainWindow.cpp:467
+msgid "Apply pending operations in the queue"
+msgstr "应用队列中的待处理操作"
+
+#: src/ui/MainWindow.cpp:340 src/ui/MainWindow.cpp:341
+msgid "Refresh Package List"
+msgstr "刷新软件包列表"
+
+#: src/ui/MainWindow.cpp:447
+msgid "Available Updates"
+msgstr "可用更新"
+
+#: src/ui/MainWindow.cpp:456 src/ui/MainWindow.cpp:816
+msgid "Select All"
+msgstr "全选"
+
+#: src/ui/MainWindow.cpp:457
+msgid "Queue every update shown in the list"
+msgstr "将列表中显示的每个更新加入队列"
+
+#: src/ui/MainWindow.cpp:461 src/ui/MainWindow.cpp:827
+msgid "Deselect All"
+msgstr "取消全选"
+
+#: src/ui/MainWindow.cpp:462
+msgid "Remove every update from the queue"
+msgstr "从队列中移除每个更新"
+
+#: src/ui/MainWindow.cpp:494
+msgid "You have installed all updates"
+msgstr "你已安装所有的更新"
+
+#: src/ui/MainWindow.cpp:519
+msgid "Checking for updates, this may take a while"
+msgstr "正在检查更新，这可能需要一段时间"
+
+#: src/ui/MainWindow.cpp:558
+msgid "Clear"
+msgstr "清除"
+
+#: src/ui/MainWindow.cpp:602 src/ui/MainWindow.cpp:695
+#: src/ui/MainWindow.cpp:875 src/ui/SettingsDialog.cpp:93
+msgid "Repositories"
+msgstr "软件仓库"
+
+#: src/ui/MainWindow.cpp:607
+msgid "Refresh Software Repository List"
+msgstr "刷新软件仓库列表"
+
+#: src/ui/MainWindow.cpp:608
+msgid "Reload the list of configured software repositories from disk."
+msgstr "从磁盘重新加载已配置软件仓库的列表。"
+
+#: src/ui/MainWindow.cpp:613 src/ui/MainWindow.cpp:1599
+#: src/ui/MainWindow.cpp:1607 src/ui/MainWindow.cpp:1646
+#: src/ui/MainWindow.cpp:1657 src/ui/MainWindow.cpp:1685
+#: src/ui/MainWindow.cpp:1698 src/ui/MainWindow.cpp:1714
+#: src/ui/MainWindow.cpp:1722
+msgid "Add Copr Repository"
+msgstr "添加 Copr 仓库"
+
+#: src/ui/MainWindow.cpp:614
+msgid "Add a Copr repository (e.g. evernightvista/evernight-vista)."
+msgstr "添加 Copr 仓库（例如：evernightvista/evernight-vista）。"
+
+#: src/ui/MainWindow.cpp:663 src/ui/MainWindow.cpp:967
+#: src/ui/MainWindow.cpp:980 src/ui/MainWindow.cpp:1026
+#: src/ui/MainWindow.cpp:1305 src/ui/MainWindow.cpp:1366
+#: src/ui/MainWindow.cpp:1400 src/ui/MainWindow.cpp:1577
+#: src/ui/MainWindow.cpp:1678 src/ui/MainWindow.cpp:1956
+#: src/ui/MainWindow.cpp:2030 src/ui/MainWindow.cpp:2142
+#: src/ui/MainWindow.cpp:2158 src/ui/MainWindow.cpp:2753
+msgid "Ready"
+msgstr "就绪"
+
+#: src/ui/MainWindow.cpp:692
+msgid "Packages"
+msgstr "软件包"
+
+#: src/ui/MainWindow.cpp:694
+msgid "Queue"
+msgstr "队列"
+
+#: src/ui/MainWindow.cpp:696 src/ui/MainWindow.cpp:879
+msgid "AppImage Management"
+msgstr "AppImage 管理"
+
+#: src/ui/MainWindow.cpp:697 src/ui/MainWindow.cpp:883
+#: src/ui/TransactionResultDialog.cpp:277
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: src/ui/MainWindow.cpp:723 src/ui/MainWindow.cpp:2727
+msgid "Linglong Store"
+msgstr "玲珑应用商店"
+
+#: src/ui/MainWindow.cpp:728
+msgid "Launch the external Linglong Store application"
+msgstr "启动外部玲珑商店应用程序"
+
+#: src/ui/MainWindow.cpp:784 src/ui/RepoView.cpp:201
+msgid "Refresh Metadata"
+msgstr "刷新元数据"
+
+# Standalone update checker (miryu-software-check) + File menu entry
+#: src/ui/MainWindow.cpp:795 src/ui/UpdateNotifySettingsDialog.cpp:37
+#: src/ui/UpdateNotifySettingsDialog.cpp:44
+msgid "Check Update Frequency Settings"
+msgstr "检查更新频率设置"
+
+#: src/ui/MainWindow.cpp:799
+msgid "Install RPM File..."
+msgstr "安装 RPM 文件..."
+
+#: src/ui/MainWindow.cpp:803 src/ui/MainWindow.cpp:2258
+msgid "About Miryu Software Center"
+msgstr "关于 Miryu 软件中心"
+
+#: src/ui/MainWindow.cpp:861
+msgid "Package Browser"
+msgstr "软件包浏览"
+
+#: src/ui/MainWindow.cpp:872
+msgid "Transaction Queue"
+msgstr "事务队列"
+
+#: src/ui/MainWindow.cpp:887
+msgid "Flatpak is not installed on this system."
+msgstr "此系统上未安装 Flatpak。"
+
+#: src/ui/MainWindow.cpp:933
+msgid "The package backend is not initialized. Cannot install RPM files."
+msgstr "软件包后端未初始化。无法安装 RPM 文件。"
+
+#: src/ui/MainWindow.cpp:934 src/ui/MainWindow.cpp:1019
+msgid "RPM Installation"
+msgstr "RPM 安装"
+
+#: src/ui/MainWindow.cpp:954
+msgid "Preparing RPM installation..."
+msgstr "准备 RPM 安装..."
+
+#: src/ui/MainWindow.cpp:1003
+msgid "RPM installation completed successfully."
+msgstr "RPM 安装已成功完成。"
+
+#: src/ui/MainWindow.cpp:1018 src/ui/MainWindow.cpp:1359
+#: src/ui/MainWindow.cpp:2136 src/ui/RepoView.cpp:136
+msgid "Operation cancelled by user."
+msgstr "操作已被用户取消。"
+
+#: src/ui/MainWindow.cpp:1022
+msgid "RPM installation failed."
+msgstr "RPM 安装失败。"
+
+#: src/ui/MainWindow.cpp:1023 src/ui/MainWindow.cpp:1289
+#: src/ui/MainWindow.cpp:1290 src/ui/MainWindow.cpp:1303
+#: src/ui/MainWindow.cpp:1304 src/ui/MainWindow.cpp:1362
+msgid "Transaction Failed"
+msgstr "事务失败"
+
+#: src/ui/MainWindow.cpp:1055
+msgid "Searching..."
+msgstr "搜索中..."
+
+#: src/ui/MainWindow.cpp:1123
+msgid "%1 package queued"
+msgid_plural "%1 packages queued"
+msgstr[0] "%1 个软件包已排队"
+
+#: src/ui/MainWindow.cpp:1140
+msgid "Queue is empty. Add packages to the queue first."
+msgstr "队列为空。请先将软件包添加到队列。"
+
+#: src/ui/MainWindow.cpp:1164
+msgid ""
+"Cannot uninstall the running kernel. Doing so would make the system "
+"unbootable.\n"
+"\n"
+"Please boot into a different kernel before removing %1."
+msgstr ""
+"无法卸载正在运行的内核，这么做会导致系统无法启动。\n"
+"\n"
+"请先启动到其他内核，然后再卸载 %1。"
+
+#: src/ui/MainWindow.cpp:1168
+msgid "Cannot Remove Running Kernel"
+msgstr "无法卸载正在运行的内核"
+
+#: src/ui/MainWindow.cpp:1183
+msgid "Miryu Software Center is running, cannot uninstall."
+msgstr "Miryu 软件中心正在运行，无法卸载"
+
+#: src/ui/MainWindow.cpp:1184
+msgid "Cannot Remove Miryu Software Center"
+msgstr "无法卸载 Miryu 软件中心"
+
+#: src/ui/MainWindow.cpp:1208 src/ui/MainWindow.cpp:1215
+msgid "Updating %1 Flatpak application..."
+msgid_plural "Updating %1 Flatpak applications..."
+msgstr[0] "正在更新 %1 个 Flatpak 应用..."
+
+#: src/ui/MainWindow.cpp:1300 src/ui/MainWindow.cpp:1340
+msgid "Transaction completed successfully."
+msgstr "事务已成功完成。"
+
+#: src/ui/MainWindow.cpp:1335
+msgid ""
+"Flatpak application updates are complete. RPM package updates will be "
+"applied the next time the operating system starts. If you are not ready to "
+"restart, you can continue using your computer."
+msgstr ""
+"Flatpak 应用更新完成，RPM 软件包更新将于下一次启动操作系统时更新。如果你还未"
+"准备好重启，可以继续使用计算机。"
+
+#: src/ui/MainWindow.cpp:1338 src/ui/MainWindow.cpp:2403
+#: src/ui/MainWindow.cpp:2712
+msgid "Offline Update"
+msgstr "离线更新"
+
+#: src/ui/MainWindow.cpp:1360
+msgid "Transaction"
+msgstr "事务"
+
+#: src/ui/MainWindow.cpp:1383
+msgid "Resolving transaction..."
+msgstr "正在解析事务..."
+
+#: src/ui/MainWindow.cpp:1420
+msgid "Building transaction..."
+msgstr "构建事务中..."
+
+#: src/ui/MainWindow.cpp:1574
+msgid "Refreshing repository list..."
+msgstr "正在刷新软件仓库列表..."
+
+#: src/ui/MainWindow.cpp:1598
+msgid "The package backend is not initialized. Cannot add a Copr repository."
+msgstr "软件包后端未初始化。无法添加 Copr 仓库。"
+
+#: src/ui/MainWindow.cpp:1608
+msgid ""
+"Please enter the Copr repository address you want to add (e.g. "
+"evernightvista/evernight-vista):"
+msgstr "请输入你需要添加Copr仓库地址（例如：evernightvista/evernight-vista）："
+
+#: src/ui/MainWindow.cpp:1620 src/ui/MainWindow.cpp:1658
+msgid "Confirm"
+msgstr "确认"
+
+#: src/ui/MainWindow.cpp:1621 src/ui/MainWindow.cpp:1659
+msgid "Cancel"
+msgstr "取消"
+
+#: src/ui/MainWindow.cpp:1645
+msgid "The Copr repository %1 already exists."
+msgstr "该Copr仓库%1已存在。"
+
+#: src/ui/MainWindow.cpp:1655
+msgid ""
+"Add the %1 Copr repository?\n"
+"Note: Copr repositories are maintained by their owners."
+msgstr ""
+"要添加%1 Copr仓库吗？\n"
+"提示：Copr仓库由Copr仓库所有者维护。"
+
+#: src/ui/MainWindow.cpp:1667
+msgid "Adding Copr repository %1..."
+msgstr "正在添加 Copr 仓库%1..."
+
+#: src/ui/MainWindow.cpp:1684
+msgid "The user has cancelled adding the Copr repository."
+msgstr "用户已取消添加Copr仓库"
+
+#: src/ui/MainWindow.cpp:1697
+msgid "You have added the %1 Copr repository."
+msgstr "你已添加%1 Copr仓库。"
+
+#: src/ui/MainWindow.cpp:1707
+msgid "(not reported)"
+msgstr "（未报告）"
+
+#: src/ui/MainWindow.cpp:1709
+msgid ""
+"The Copr repository %1 is incompatible with this platform.\n"
+"The Copr repository %1 supports the following platforms: %2\n"
+"Your platform: %3"
+msgstr ""
+"该Copr仓库%1与此平台不兼容。\n"
+"Copr仓库%1兼容以下平台：%2\n"
+"你的平台：%3"
+
+#: src/ui/MainWindow.cpp:1713
+msgid "(unknown)"
+msgstr "（未知）"
+
+#: src/ui/MainWindow.cpp:1721
+msgid "The Copr repository %1 does not exist or is unreachable."
+msgstr "该Copr仓库%1不存在或访问不可达。"
+
+#: src/ui/MainWindow.cpp:1850
+msgid "Failed to start the polkit helper. Is polkit installed?"
+msgstr "启动 polkit 辅助程序失败。是否已安装 polkit？"
+
+#: src/ui/MainWindow.cpp:1861
+msgid "The operation timed out."
+msgstr "操作超时。"
+
+#: src/ui/MainWindow.cpp:1926
+msgid ""
+"Distribution sync will synchronize all installed packages to the versions "
+"available in the repositories. This may downgrade or upgrade packages. "
+"Continue?"
+msgstr ""
+"发行版同步将把所有已安装的软件包同步到软件仓库中可用的版本。这可能会降级或升"
+"级软件包。是否继续？"
+
+#: src/ui/MainWindow.cpp:1933
+msgid "Performing distribution sync..."
+msgstr "正在执行发行版同步..."
+
+#: src/ui/MainWindow.cpp:1948
+msgid "Distribution sync completed successfully."
+msgstr "发行版同步已成功完成。"
+
+#: src/ui/MainWindow.cpp:1953
+msgid "Distribution sync failed."
+msgstr "发行版同步失败。"
+
+#: src/ui/MainWindow.cpp:1977
+msgid "Refresh Metadata Log"
+msgstr "刷新元数据日志"
+
+#: src/ui/MainWindow.cpp:2015
+msgid "Metadata refreshed."
+msgstr "元数据已刷新。"
+
+#: src/ui/MainWindow.cpp:2028
+msgid "Failed to refresh metadata (exit code %1)."
+msgstr "刷新元数据失败（退出代码 %1）。"
+
+#: src/ui/MainWindow.cpp:2033
+msgid "Refreshing repository metadata..."
+msgstr "正在刷新软件仓库元数据..."
+
+#: src/ui/MainWindow.cpp:2064
+msgid "Enter the version you want to upgrade to:"
+msgstr "输入要升级到的版本号："
+
+#: src/ui/MainWindow.cpp:2079
+msgid ""
+"The target version (%1) is lower than the current version (%2). Downgrading "
+"the system may cause instability. Continue anyway?"
+msgstr "目标版本 (%1) 低于当前版本 (%2)。降级系统可能导致不稳定。仍然继续？"
+
+#: src/ui/MainWindow.cpp:2082
+msgid "Version Warning"
+msgstr "版本警告"
+
+#: src/ui/MainWindow.cpp:2089
+msgid "This will prepare a system upgrade transaction. Continue?"
+msgstr "这将准备系统升级事务。是否继续?"
+
+#: src/ui/MainWindow.cpp:2094
+msgid "Preparing system upgrade..."
+msgstr "准备系统升级中..."
+
+#: src/ui/MainWindow.cpp:2125
+msgid "System upgrade transaction completed."
+msgstr "系统升级事务已完成。"
+
+#: src/ui/MainWindow.cpp:2139
+msgid "System Upgrade Failed"
+msgstr "系统升级失败"
+
+#: src/ui/MainWindow.cpp:2173
+msgid "Checking for updates..."
+msgstr "检查更新中..."
+
+#: src/ui/MainWindow.cpp:2232
+msgid "No updates available."
+msgstr "无可用更新。"
+
+#: src/ui/MainWindow.cpp:2272
+msgid "Version %1"
+msgstr "版本 %1"
+
+#: src/ui/MainWindow.cpp:2293
+msgid "Authors"
+msgstr "作者"
+
+#: src/ui/MainWindow.cpp:2350
+msgid "Need to Restart"
+msgstr "需要重启"
+
+#: src/ui/MainWindow.cpp:2351
+msgid ""
+"You have installed software packages that require a computer restart. Please "
+"restart the operating system as soon as possible to ensure the updates take "
+"full effect."
+msgstr "您已安装需要重启计算机的软件包，请尽快重启操作系统以确保更新完全生效。"
+
+#: src/ui/MainWindow.cpp:2401
+msgid ""
+"Update installation is pending. Restart your computer to complete the "
+"update. If you are not ready to restart, you can continue using your "
+"computer."
+msgstr ""
+"更新安装已挂起，请重启计算机后完成更新。如果还没有准备好重启，可以继续使用计"
+"算机。"
+
+#: src/ui/MainWindow.cpp:2423
+msgid "Dependency Error"
+msgstr "依赖错误"
+
+#: src/ui/MainWindow.cpp:2441
+msgid ""
+"Cannot remove protected packages or critical dependencies, removing them "
+"would break the system.\n"
+"\n"
+"%1"
+msgstr ""
+"无法卸载受保护的软件包或关键依赖项，这么做会损坏操作系统。\n"
+"\n"
+"%1"
+
+#: src/ui/MainWindow.cpp:2442
+msgid "Protected Package Error"
+msgstr "受保护软件包错误"
+
+#: src/ui/MainWindow.cpp:2451
+msgid ""
+"Dependency resolution failed. The reasons are as follows:\n"
+"\n"
+msgstr ""
+"依赖解析失败，原因如下：\n"
+"\n"
+
+#: src/ui/MainWindow.cpp:2458
+msgid "Transaction Error"
+msgstr "事务错误"
+
+#: src/ui/MainWindow.cpp:2702
+msgid "Select RPM Package Files"
+msgstr "选择 RPM 软件包文件"
+
+#: src/ui/MainWindow.cpp:2704
+msgid "RPM Packages (*.rpm)"
+msgstr "RPM 软件包 (*.rpm)"
+
+#: src/ui/MainWindow.cpp:2710
+msgid "Download now and install on next reboot (offline update)?"
+msgstr "立即下载并在下次重启时安装（离线更新）？"
+
+#: src/ui/MainWindow.cpp:2711
+msgid "Installation Mode"
+msgstr "安装模式"
+
+#: src/ui/MainWindow.cpp:2712
+msgid "Install Now"
+msgstr "立即安装"
+
+#: src/ui/MainWindow.cpp:2724
+msgid ""
+"Failed to launch the Linglong Store.\n"
+"\n"
+"Please ensure that the linglong-store application is installed\n"
+"and available at %1."
+msgstr ""
+"无法启动玲珑商店。\n"
+"\n"
+"请确保已安装 linglong-store 应用程序，\n"
+"并且可通过 %1 访问。"
+
+#: src/ui/MainWindow.cpp:2736
+msgid "%1 package"
+msgid_plural "%1 packages"
+msgstr[0] "%1 个软件包"
+
+#: src/ui/MainWindow.cpp:2847
+msgid "%1 update available"
+msgid_plural "%1 updates available"
+msgstr[0] "%1 个更新可用"
+
+#: src/ui/MainWindow.cpp:2872
+msgid "Downloading %1"
+msgstr "正在下载 %1"
+
+#: src/ui/MainWindow.cpp:2924
+msgid "Unknown"
+msgstr "未知"
+
+#: src/ui/MainWindow.cpp:2927
+msgid ""
+"The repository requests importing an RPM GPG key. Verify the key information "
+"before trusting it."
+msgstr "仓库请求导入一个 RPM GPG 密钥。在信任此密钥前，请验证密钥信息。"
+
+#: src/ui/MainWindow.cpp:2929
+msgid "Key ID: %1"
+msgstr "密钥 ID：%1"
+
+#: src/ui/MainWindow.cpp:2930
+msgid "User ID: %1"
+msgstr "用户 ID：%1"
+
+#: src/ui/MainWindow.cpp:2931
+msgid "Fingerprint: %1"
+msgstr "指纹：%1"
+
+#: src/ui/MainWindow.cpp:2932
+msgid "Key URL: %1"
+msgstr "密钥 URL：%1"
+
+#: src/ui/MainWindow.cpp:2933
+msgid "Created: %1"
+msgstr "创建于：%1"
+
+#: src/ui/MainWindow.cpp:2938
+msgid "Import RPM GPG Key"
+msgstr "导入 RPM GPG 密钥"
+
+#: src/ui/MainWindow.cpp:2939
+msgid "Do Not Import"
+msgstr "不导入"
+
+#: src/ui/MainWindow.cpp:2939
+msgid "Import"
+msgstr "导入"
+
+#: src/ui/MainWindow.cpp:2967
+msgid "%1 updates"
+msgstr "%1 个更新"
+
+#: src/ui/MainWindow.cpp:2980
+msgid "Queue: %1 items"
+msgstr "队列: %1 项"
+
+#: src/ui/MainWindow.cpp:3055
+msgid "There are pending operations in the queue. Close anyway?"
+msgstr "队列中有待处理的操作。仍然关闭?"
+
+#: src/ui/MainWindow.cpp:3056
+msgid "Pending Operations"
+msgstr "待处理操作"
+
+#: src/ui/PackageInfoWidget.cpp:76
+msgid "Version:"
+msgstr "版本:"
+
+#: src/ui/PackageInfoWidget.cpp:77
+msgid "Repository:"
+msgstr "软件仓库:"
+
+#: src/ui/PackageInfoWidget.cpp:78
+msgid "Size:"
+msgstr "大小:"
+
+#: src/ui/PackageInfoWidget.cpp:79
+msgid "License:"
+msgstr "许可证:"
+
+#: src/ui/PackageInfoWidget.cpp:80
+msgid "URL:"
+msgstr "网址:"
+
+#: src/ui/PackageInfoWidget.cpp:81
+msgid "Status:"
+msgstr "状态:"
+
+#: src/ui/PackageInfoWidget.cpp:141 src/ui/PackageView.cpp:174
+#: src/ui/QueueView.cpp:68 src/ui/TransactionResultDialog.cpp:212
+#: src/ui/TransactionResultDialog.cpp:326
+msgid "Dependencies"
+msgstr "依赖"
+
+#: src/ui/PackageInfoWidget.cpp:146
+msgid "Provides"
+msgstr "提供"
+
+#: src/ui/PackageInfoWidget.cpp:151
+msgid "Changelog"
+msgstr "更新日志"
+
+#: src/ui/PackageInfoWidget.cpp:156
+msgid "Files"
+msgstr "文件"
+
+#: src/ui/PackageInfoWidget.cpp:207
+msgid "Update Available"
+msgstr "有可用更新"
+
+#: src/ui/PackageInfoWidget.cpp:210
+msgid "Downgrade Available"
+msgstr "有可降级版本"
+
+#: src/ui/PackageInfoWidget.cpp:231 src/ui/PackageInfoWidget.cpp:232
+#: src/ui/PackageInfoWidget.cpp:233 src/ui/PackageInfoWidget.cpp:234
+msgid "<i>Loading...</i>"
+msgstr "<i>加载中...</i>"
+
+#: src/ui/PackageInfoWidget.cpp:254
+msgid "<i>No dependencies.</i>"
+msgstr "<i>无依赖。</i>"
+
+#: src/ui/PackageInfoWidget.cpp:261
+msgid "<i>No provides.</i>"
+msgstr "<i>无提供。</i>"
+
+#: src/ui/PackageInfoWidget.cpp:268
+msgid "<i>No changelog available.</i>"
+msgstr "<i>暂无更新日志。</i>"
+
+#: src/ui/PackageInfoWidget.cpp:275
+msgid "<i>No file list available.</i>"
+msgstr "<i>暂无文件列表。</i>"
+
+#: src/ui/PackageView.cpp:322
+msgid "Install Selected (%1)"
+msgstr "安装选中 (%1)"
+
+#: src/ui/PackageView.cpp:336
+msgid "Update Selected (%1)"
+msgstr "更新选中 (%1)"
+
+#: src/ui/PackageView.cpp:350
+msgid "Remove Selected (%1)"
+msgstr "卸载选中 (%1)"
+
+#: src/ui/PackageView.cpp:363
+msgid "Copy Selected Package Names"
+msgstr "复制选中软件包名"
+
+#: src/ui/PackageView.cpp:384 src/ui/QueueView.cpp:193
+msgid "Remove from Queue"
+msgstr "从队列中移除"
+
+#: src/ui/PackageView.cpp:396
+msgid "Queue for Reinstall"
+msgstr "加入重新安装队列"
+
+#: src/ui/PackageView.cpp:402 src/ui/PackageView.cpp:426
+msgid "Queue for Downgrade"
+msgstr "加入降级队列"
+
+#: src/ui/PackageView.cpp:408
+msgid "Queue for Removal"
+msgstr "加入卸载队列"
+
+#: src/ui/PackageView.cpp:414
+msgid "Queue for Installation"
+msgstr "加入安装队列"
+
+#: src/ui/PackageView.cpp:420
+msgid "Queue for Update"
+msgstr "加入更新队列"
+
+#: src/ui/PackageView.cpp:435
+msgid "Copy Package Name"
+msgstr "复制软件包名"
+
+#: src/ui/RepoView.cpp:72
+msgid "Default"
+msgstr "默认"
+
+#: src/ui/RepoView.cpp:72
+msgid "Priority: %1"
+msgstr "优先级: %1"
+
+#: src/ui/RepoView.cpp:78
+msgid "Disabled"
+msgstr "已禁用"
+
+#: src/ui/RepoView.cpp:78
+msgid "Enabled"
+msgstr "已启用"
+
+#: src/ui/RepoView.cpp:137 src/ui/TransactionResultDialog.cpp:109
+#: src/ui/TransactionResultDialog.cpp:112
+msgid "Repository"
+msgstr "仓库"
+
+#: src/ui/RepoView.cpp:142
+msgid "Failed to enable repository '%1'."
+msgstr "启用仓库 '%1' 失败。"
+
+#: src/ui/RepoView.cpp:143
+msgid "Failed to disable repository '%1'."
+msgstr "禁用仓库 '%1' 失败。"
+
+#: src/ui/RepoView.cpp:167 src/ui/RepoView.cpp:171
+msgid "Disable Repository"
+msgstr "禁用软件仓库"
+
+#: src/ui/RepoView.cpp:170
+msgid "Disable repository '%1'?"
+msgstr "禁用软件仓库 '%1'?"
+
+#: src/ui/RepoView.cpp:183 src/ui/RepoView.cpp:187
+msgid "Enable Repository"
+msgstr "启用软件仓库"
+
+#: src/ui/RepoView.cpp:186
+msgid "Enable repository '%1'?"
+msgstr "启用软件仓库 '%1'?"
+
 #: src/ui/SettingsDialog.cpp:84 src/ui/SettingsDialog.cpp:92
 msgid "Settings"
 msgstr "设置"
-
-#: src/ui/SettingsDialog.cpp:93 src/ui/MainWindow.cpp:602
-#: src/ui/MainWindow.cpp:695 src/ui/MainWindow.cpp:875
-msgid "Repositories"
-msgstr "软件仓库"
 
 #: src/ui/SettingsDialog.cpp:110
 msgid "Defaults"
@@ -774,74 +1803,6 @@ msgstr ""
 "\n"
 "使用侧边栏的\"仓库\"条目来查看、启用或禁用各个软件仓库，并刷新其元数据。"
 
-#: src/ui/PackageView.cpp:174 src/ui/QueueView.cpp:68
-#: src/ui/TransactionResultDialog.cpp:212
-#: src/ui/TransactionResultDialog.cpp:326 src/ui/PackageInfoWidget.cpp:141
-msgid "Dependencies"
-msgstr "依赖"
-
-#: src/ui/PackageView.cpp:322
-msgid "Install Selected (%1)"
-msgstr "安装选中 (%1)"
-
-#: src/ui/PackageView.cpp:336
-msgid "Update Selected (%1)"
-msgstr "更新选中 (%1)"
-
-#: src/ui/PackageView.cpp:350
-msgid "Remove Selected (%1)"
-msgstr "移除选中 (%1)"
-
-#: src/ui/PackageView.cpp:363
-msgid "Copy Selected Package Names"
-msgstr "复制选中软件包名"
-
-#: src/ui/PackageView.cpp:384 src/ui/QueueView.cpp:193
-msgid "Remove from Queue"
-msgstr "从队列中移除"
-
-#: src/ui/PackageView.cpp:396
-msgid "Queue for Reinstall"
-msgstr "加入重新安装队列"
-
-#: src/ui/PackageView.cpp:402 src/ui/PackageView.cpp:426
-msgid "Queue for Downgrade"
-msgstr "加入降级队列"
-
-#: src/ui/PackageView.cpp:408
-msgid "Queue for Removal"
-msgstr "加入移除队列"
-
-#: src/ui/PackageView.cpp:414
-msgid "Queue for Installation"
-msgstr "加入安装队列"
-
-#: src/ui/PackageView.cpp:420
-msgid "Queue for Update"
-msgstr "加入更新队列"
-
-#: src/ui/PackageView.cpp:435
-msgid "Copy Package Name"
-msgstr "复制软件包名"
-
-#: src/ui/QueueView.cpp:163 src/ui/TransactionResultDialog.cpp:158
-#: src/ui/PackageInfoWidget.cpp:94 src/models/QueueModel.cpp:169
-#: src/models/PackageModel.cpp:180
-msgid "Reinstall"
-msgstr "重新安装"
-
-#: src/ui/QueueView.cpp:171 src/ui/TransactionResultDialog.cpp:157
-#: src/ui/PackageInfoWidget.cpp:97 src/models/QueueModel.cpp:168
-#: src/models/PackageModel.cpp:179
-msgid "Downgrade"
-msgstr "降级"
-
-#: src/ui/QueueView.cpp:183 src/ui/TransactionResultDialog.cpp:159
-#: src/ui/MainWindow.cpp:559 src/ui/PackageInfoWidget.cpp:95
-#: src/models/QueueModel.cpp:167 src/models/PackageModel.cpp:178
-msgid "Remove"
-msgstr "移除"
-
 #: src/ui/TransactionResultDialog.cpp:58
 msgid "Transaction Summary"
 msgstr "事务摘要"
@@ -859,11 +1820,6 @@ msgstr "警告"
 msgid "Package"
 msgstr "软件包"
 
-#: src/ui/TransactionResultDialog.cpp:109
-#: src/ui/TransactionResultDialog.cpp:112 src/ui/RepoView.cpp:137
-msgid "Repository"
-msgstr "仓库"
-
 #: src/ui/TransactionResultDialog.cpp:110
 msgid "Freed Space"
 msgstr "释放空间"
@@ -876,14 +1832,6 @@ msgstr "下载大小"
 msgid "Install Size"
 msgstr "安装大小"
 
-#: src/ui/TransactionResultDialog.cpp:155 src/ui/FlatpakPage.cpp:323
-#: src/ui/FlatpakPage.cpp:614 src/ui/FlatpakPage.cpp:858
-#: src/ui/FlatpakPage.cpp:1152 src/ui/FlatpakPage.cpp:1169
-#: src/ui/PackageInfoWidget.cpp:93 src/models/QueueModel.cpp:165
-#: src/models/PackageModel.cpp:176
-msgid "Install"
-msgstr "安装"
-
 #: src/ui/TransactionResultDialog.cpp:156
 msgid "Upgrade"
 msgstr "升级"
@@ -895,19 +1843,6 @@ msgstr "替换"
 #: src/ui/TransactionResultDialog.cpp:161
 msgid "Obsolete"
 msgstr "废弃"
-
-#: src/ui/TransactionResultDialog.cpp:277 src/ui/MainWindow.cpp:697
-#: src/ui/MainWindow.cpp:883
-msgid "Flatpak"
-msgstr "Flatpak"
-
-#: src/ui/TransactionResultDialog.cpp:277 src/ui/FlatpakPage.cpp:317
-#: src/ui/FlatpakPage.cpp:623 src/ui/FlatpakPage.cpp:771
-#: src/ui/FlatpakPage.cpp:1158 src/ui/FlatpakPage.cpp:1173
-#: src/ui/PackageInfoWidget.cpp:96 src/models/QueueModel.cpp:166
-#: src/models/PackageModel.cpp:177
-msgid "Update"
-msgstr "更新"
 
 #: src/ui/TransactionResultDialog.cpp:311
 msgid "Total Freed Space"
@@ -931,969 +1866,34 @@ msgid ""
 "continue."
 msgstr "本次更新涉及DNF5核心组件更新，需要离线更新才能继续"
 
-#: src/ui/TransactionResultDialog.cpp:355 src/ui/MainWindow.cpp:334
-#: src/ui/MainWindow.cpp:466 src/ui/MainWindow.cpp:557
-msgid "Apply"
-msgstr "应用"
+#: src/ui/UpdateNotifySettingsDialog.cpp:52
+msgid "Daily"
+msgstr "每天"
 
-#: src/ui/MainWindow.cpp:301
-msgid "Search packages..."
-msgstr "搜索软件包..."
+#: src/ui/UpdateNotifySettingsDialog.cpp:54
+msgid "Weekly"
+msgstr "每周"
 
-#: src/ui/MainWindow.cpp:316
-msgid "All"
-msgstr "全部"
+#: src/ui/UpdateNotifySettingsDialog.cpp:56
+msgid "Monthly"
+msgstr "每月"
 
-#: src/ui/MainWindow.cpp:317 src/ui/FlatpakPage.cpp:320
-#: src/ui/PackageInfoWidget.cpp:201
-msgid "Installed"
-msgstr "已安装"
+#: src/ui/UpdateNotifySettingsDialog.cpp:58
+msgid "Never"
+msgstr "不通知"
 
-#: src/ui/MainWindow.cpp:318 src/ui/PackageInfoWidget.cpp:204
-msgid "Available"
-msgstr "可用"
+#: src/ui/UpdateNotifySettingsDialog.cpp:60
+msgid "Update Notification Frequency"
+msgstr "检查更新通知频率"
 
-#: src/ui/MainWindow.cpp:319 src/ui/MainWindow.cpp:693
-#: src/ui/MainWindow.cpp:866
-msgid "Updates"
-msgstr "更新"
-
-#: src/ui/MainWindow.cpp:320
-msgid "Upgradable"
-msgstr "可升级"
-
-#: src/ui/MainWindow.cpp:324
-msgid "All Fields"
-msgstr "所有字段"
-
-#: src/ui/MainWindow.cpp:325
-msgid "Name"
-msgstr "名称"
-
-#: src/ui/MainWindow.cpp:326
-msgid "Summary"
-msgstr "摘要"
-
-#: src/ui/MainWindow.cpp:327 src/ui/FlatpakPage.cpp:657
-#: src/ui/PackageInfoWidget.cpp:136
-msgid "Description"
-msgstr "描述"
-
-#: src/ui/MainWindow.cpp:335 src/ui/MainWindow.cpp:467
-msgid "Apply pending operations in the queue"
-msgstr "应用队列中的待处理操作"
-
-#: src/ui/MainWindow.cpp:340 src/ui/MainWindow.cpp:341
-msgid "Refresh Package List"
-msgstr "刷新软件包列表"
-
-#: src/ui/MainWindow.cpp:447
-msgid "Available Updates"
-msgstr "可用更新"
-
-#: src/ui/MainWindow.cpp:456 src/ui/MainWindow.cpp:816
-msgid "Select All"
-msgstr "全选"
-
-#: src/ui/MainWindow.cpp:457
-msgid "Queue every update shown in the list"
-msgstr "将列表中显示的每个更新加入队列"
-
-#: src/ui/MainWindow.cpp:461 src/ui/MainWindow.cpp:827
-msgid "Deselect All"
-msgstr "取消全选"
-
-#: src/ui/MainWindow.cpp:462
-msgid "Remove every update from the queue"
-msgstr "从队列中移除每个更新"
-
-#: src/ui/MainWindow.cpp:494
-msgid "You have installed all updates"
-msgstr "你已安装所有的更新"
-
-#: src/ui/MainWindow.cpp:519
-msgid "Checking for updates, this may take a while"
-msgstr "正在检查更新，这可能需要一段时间"
-
-#: src/ui/MainWindow.cpp:558
-msgid "Clear"
-msgstr "清除"
-
-#: src/ui/MainWindow.cpp:607
-msgid "Refresh Software Repository List"
-msgstr "刷新软件仓库列表"
-
-#: src/ui/MainWindow.cpp:608
-msgid "Reload the list of configured software repositories from disk."
-msgstr "从磁盘重新加载已配置软件仓库的列表。"
-
-#: src/ui/MainWindow.cpp:613 src/ui/MainWindow.cpp:1599
-#: src/ui/MainWindow.cpp:1607 src/ui/MainWindow.cpp:1646
-#: src/ui/MainWindow.cpp:1657 src/ui/MainWindow.cpp:1685
-#: src/ui/MainWindow.cpp:1698 src/ui/MainWindow.cpp:1714
-#: src/ui/MainWindow.cpp:1722
-msgid "Add Copr Repository"
-msgstr "添加Copr仓库"
-
-#: src/ui/MainWindow.cpp:614
-msgid "Add a Copr repository (e.g. evernightvista/evernight-vista)."
-msgstr "添加 Copr 仓库（例如：evernightvista/evernight-vista）。"
-
-#: src/ui/MainWindow.cpp:663 src/ui/MainWindow.cpp:967
-#: src/ui/MainWindow.cpp:980 src/ui/MainWindow.cpp:1026
-#: src/ui/MainWindow.cpp:1305 src/ui/MainWindow.cpp:1366
-#: src/ui/MainWindow.cpp:1400 src/ui/MainWindow.cpp:1577
-#: src/ui/MainWindow.cpp:1678 src/ui/MainWindow.cpp:1956
-#: src/ui/MainWindow.cpp:2030 src/ui/MainWindow.cpp:2142
-#: src/ui/MainWindow.cpp:2158 src/ui/MainWindow.cpp:2753
-msgid "Ready"
-msgstr "就绪"
-
-#: src/ui/MainWindow.cpp:692
-msgid "Packages"
-msgstr "软件包"
-
-#: src/ui/MainWindow.cpp:694
-msgid "Queue"
-msgstr "队列"
-
-#: src/ui/MainWindow.cpp:696 src/ui/MainWindow.cpp:879
-msgid "AppImage Management"
-msgstr "AppImage 管理"
-
-#: src/ui/MainWindow.cpp:723 src/ui/MainWindow.cpp:2727
-msgid "Linglong Store"
-msgstr "玲珑应用商店"
-
-#: src/ui/MainWindow.cpp:728
-msgid "Launch the external Linglong Store application"
-msgstr "启动外部玲珑商店应用程序"
-
-#: src/ui/MainWindow.cpp:784 src/ui/RepoView.cpp:201
-msgid "Refresh Metadata"
-msgstr "刷新元数据"
-
-#: src/ui/MainWindow.cpp:799
-msgid "Install RPM File..."
-msgstr "安装 RPM 文件..."
-
-#: src/ui/MainWindow.cpp:803 src/ui/MainWindow.cpp:2258
-msgid "About Miryu Software Center"
-msgstr "关于 Miryu 软件中心"
-
-#: src/ui/MainWindow.cpp:861
-msgid "Package Browser"
-msgstr "软件包浏览"
-
-#: src/ui/MainWindow.cpp:872
-msgid "Transaction Queue"
-msgstr "事务队列"
-
-#: src/ui/MainWindow.cpp:887
-msgid "Flatpak is not installed on this system."
-msgstr "此系统上未安装 Flatpak。"
-
-#: src/ui/MainWindow.cpp:933
-msgid "The package backend is not initialized. Cannot install RPM files."
-msgstr "软件包后端未初始化。无法安装 RPM 文件。"
-
-#: src/ui/MainWindow.cpp:934 src/ui/MainWindow.cpp:1019
-msgid "RPM Installation"
-msgstr "RPM 安装"
-
-#: src/ui/MainWindow.cpp:954
-msgid "Preparing RPM installation..."
-msgstr "准备 RPM 安装..."
-
-#: src/ui/MainWindow.cpp:1003
-msgid "RPM installation completed successfully."
-msgstr "RPM 安装已成功完成。"
-
-#: src/ui/MainWindow.cpp:1018 src/ui/MainWindow.cpp:1359
-#: src/ui/MainWindow.cpp:2136 src/ui/RepoView.cpp:136
-msgid "Operation cancelled by user."
-msgstr "操作已被用户取消。"
-
-#: src/ui/MainWindow.cpp:1022
-msgid "RPM installation failed."
-msgstr "RPM 安装失败。"
-
-#: src/ui/MainWindow.cpp:1023 src/ui/MainWindow.cpp:1289
-#: src/ui/MainWindow.cpp:1290 src/ui/MainWindow.cpp:1303
-#: src/ui/MainWindow.cpp:1304 src/ui/MainWindow.cpp:1362
-msgid "Transaction Failed"
-msgstr "事务失败"
-
-#: src/ui/MainWindow.cpp:1055
-msgid "Searching..."
-msgstr "搜索中..."
-
-#: src/ui/MainWindow.cpp:1073 src/ui/MainWindow.cpp:1513
-#: src/ui/FlatpakPage.cpp:434
-msgid "Loading..."
-msgstr "加载中..."
-
-#: src/ui/MainWindow.cpp:1123
-msgid "%1 package queued"
-msgid_plural "%1 packages queued"
-msgstr[0] "%1 个软件包已排队"
-
-#: src/ui/MainWindow.cpp:1140
-msgid "Queue is empty. Add packages to the queue first."
-msgstr "队列为空。请先将软件包添加到队列。"
-
-#: src/ui/MainWindow.cpp:1164
+#: src/ui/UpdateNotifySettingsDialog.cpp:67
 msgid ""
-"Cannot uninstall the running kernel. Doing so would make the system "
-"unbootable.\n"
-"\n"
-"Please boot into a different kernel before removing %1."
+"How often miryu-software-check may notify you about available updates.\n"
+"The change takes effect the next time the update checker runs (e.g. at "
+"login)."
 msgstr ""
-"无法卸载正在运行的内核，这么做会导致系统无法启动。\n"
-"\n"
-"请先启动到其他内核，然后再移除 %1。"
-
-#: src/ui/MainWindow.cpp:1168
-msgid "Cannot Remove Running Kernel"
-msgstr "无法移除正在运行的内核"
-
-#: src/ui/MainWindow.cpp:1183
-msgid "Miryu Software Center is running, cannot uninstall."
-msgstr "Miryu 软件中心正在运行，无法卸载"
-
-#: src/ui/MainWindow.cpp:1184
-msgid "Cannot Remove Miryu Software Center"
-msgstr "无法移除 Miryu 软件中心"
-
-#: src/ui/MainWindow.cpp:1208 src/ui/MainWindow.cpp:1215
-msgid "Updating %1 Flatpak application..."
-msgid_plural "Updating %1 Flatpak applications..."
-msgstr[0] "正在更新 %1 个 Flatpak 应用..."
-
-#: src/ui/MainWindow.cpp:1300 src/ui/MainWindow.cpp:1340
-msgid "Transaction completed successfully."
-msgstr "事务已成功完成。"
-
-#: src/ui/MainWindow.cpp:1335
-msgid ""
-"Flatpak application updates are complete. RPM package updates will be "
-"applied the next time the operating system starts. If you are not ready to "
-"restart, you can continue using your computer."
-msgstr ""
-"Flatpak 应用更新完成，RPM 软件包更新将于下一次启动操作系统时更新。如果你还未"
-"准备好重启，可以继续使用计算机。"
-
-#: src/ui/MainWindow.cpp:1338 src/ui/MainWindow.cpp:2403
-#: src/ui/MainWindow.cpp:2712
-msgid "Offline Update"
-msgstr "离线更新"
-
-#: src/ui/MainWindow.cpp:1360
-msgid "Transaction"
-msgstr "事务"
-
-#: src/ui/MainWindow.cpp:1383
-msgid "Resolving transaction..."
-msgstr "解决事务中..."
-
-#: src/ui/MainWindow.cpp:1420
-msgid "Building transaction..."
-msgstr "构建事务中..."
-
-#: src/ui/MainWindow.cpp:1574
-msgid "Refreshing repository list..."
-msgstr "正在刷新软件仓库列表..."
-
-#: src/ui/MainWindow.cpp:1598
-msgid "The package backend is not initialized. Cannot add a Copr repository."
-msgstr "软件包后端未初始化。无法添加 Copr 仓库。"
-
-#: src/ui/MainWindow.cpp:1608
-msgid ""
-"Please enter the Copr repository address you want to add (e.g. "
-"evernightvista/evernight-vista):"
-msgstr "请输入你需要添加Copr仓库地址（例如：evernightvista/evernight-vista）："
-
-#: src/ui/MainWindow.cpp:1620 src/ui/MainWindow.cpp:1658
-msgid "Confirm"
-msgstr "确认"
-
-#: src/ui/MainWindow.cpp:1621 src/ui/MainWindow.cpp:1659
-msgid "Cancel"
-msgstr "取消"
-
-#: src/ui/MainWindow.cpp:1645
-msgid "The Copr repository %1 already exists."
-msgstr "该Copr仓库%1已存在。"
-
-#: src/ui/MainWindow.cpp:1655
-msgid ""
-"Add the %1 Copr repository?\n"
-"Note: Copr repositories are maintained by their owners."
-msgstr ""
-"要添加%1 Copr仓库吗？\n"
-"提示：Copr仓库由Copr仓库所有者维护。"
-
-#: src/ui/MainWindow.cpp:1667
-msgid "Adding Copr repository %1..."
-msgstr "正在添加 Copr 仓库%1..."
-
-#: src/ui/MainWindow.cpp:1684
-msgid "The user has cancelled adding the Copr repository."
-msgstr "用户已取消添加Copr仓库"
-
-#: src/ui/MainWindow.cpp:1697
-msgid "You have added the %1 Copr repository."
-msgstr "你已添加%1 Copr仓库。"
-
-#: src/ui/MainWindow.cpp:1707
-msgid "(not reported)"
-msgstr "（未报告）"
-
-#: src/ui/MainWindow.cpp:1713
-msgid "(unknown)"
-msgstr "（未知）"
-
-#: src/ui/MainWindow.cpp:1709
-msgid ""
-"The Copr repository %1 is incompatible with this platform.\n"
-"The Copr repository %1 supports the following platforms: %2\n"
-"Your platform: %3"
-msgstr ""
-"该Copr仓库%1与此平台不兼容。\n"
-"Copr仓库%1兼容以下平台：%2\n"
-"你的平台：%3"
-
-#: src/ui/MainWindow.cpp:1721
-msgid "The Copr repository %1 does not exist or is unreachable."
-msgstr "该Copr仓库%1不存在或访问不可达。"
-
-#: src/ui/MainWindow.cpp:1850
-msgid "Failed to start the polkit helper. Is polkit installed?"
-msgstr "启动 polkit 辅助程序失败。是否已安装 polkit？"
-
-#: src/ui/MainWindow.cpp:1861
-msgid "The operation timed out."
-msgstr "操作超时。"
-
-#: src/ui/MainWindow.cpp:1926
-msgid ""
-"Distribution sync will synchronize all installed packages to the versions "
-"available in the repositories. This may downgrade or upgrade packages. "
-"Continue?"
-msgstr ""
-"发行版同步将把所有已安装的软件包同步到软件仓库中可用的版本。这可能会降级或升"
-"级软件包。是否继续？"
-
-#: src/ui/MainWindow.cpp:1933
-msgid "Performing distribution sync..."
-msgstr "正在执行发行版同步..."
-
-#: src/ui/MainWindow.cpp:1948
-msgid "Distribution sync completed successfully."
-msgstr "发行版同步已成功完成。"
-
-#: src/ui/MainWindow.cpp:1953
-msgid "Distribution sync failed."
-msgstr "发行版同步失败。"
-
-#: src/ui/MainWindow.cpp:1977
-msgid "Refresh Metadata Log"
-msgstr "刷新元数据日志"
-
-#: src/ui/MainWindow.cpp:2015
-msgid "Metadata refreshed."
-msgstr "元数据已刷新。"
-
-#: src/ui/MainWindow.cpp:2028
-msgid "Failed to refresh metadata (exit code %1)."
-msgstr "刷新元数据失败（退出代码 %1）。"
-
-#: src/ui/MainWindow.cpp:2033
-msgid "Refreshing repository metadata..."
-msgstr "正在刷新软件仓库元数据..."
-
-#: src/ui/MainWindow.cpp:2064
-msgid "Enter the version you want to upgrade to:"
-msgstr "输入要升级到的版本号："
-
-#: src/ui/MainWindow.cpp:2079
-msgid ""
-"The target version (%1) is lower than the current version (%2). Downgrading "
-"the system may cause instability. Continue anyway?"
-msgstr "目标版本 (%1) 低于当前版本 (%2)。降级系统可能导致不稳定。仍然继续？"
-
-#: src/ui/MainWindow.cpp:2082
-msgid "Version Warning"
-msgstr "版本警告"
-
-#: src/ui/MainWindow.cpp:2082 src/ui/MainWindow.cpp:2090
-#: src/ui/MainWindow.cpp:3056 src/ui/FlatpakPage.cpp:1221
-#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
-msgid "Yes"
-msgstr "是"
-
-#: src/ui/MainWindow.cpp:2082 src/ui/MainWindow.cpp:2090
-#: src/ui/MainWindow.cpp:3056 src/ui/FlatpakPage.cpp:1221
-#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
-msgid "No"
-msgstr "否"
-
-#: src/ui/MainWindow.cpp:2089
-msgid "This will prepare a system upgrade transaction. Continue?"
-msgstr "这将准备系统升级事务。是否继续?"
-
-#: src/ui/MainWindow.cpp:2094
-msgid "Preparing system upgrade..."
-msgstr "准备系统升级中..."
-
-#: src/ui/MainWindow.cpp:2125
-msgid "System upgrade transaction completed."
-msgstr "系统升级事务已完成。"
-
-#: src/ui/MainWindow.cpp:2139
-msgid "System Upgrade Failed"
-msgstr "系统升级失败"
-
-#: src/ui/MainWindow.cpp:2173
-msgid "Checking for updates..."
-msgstr "检查更新中..."
-
-#: src/ui/MainWindow.cpp:2232
-msgid "No updates available."
-msgstr "无可用更新。"
-
-#: src/ui/MainWindow.cpp:2272
-msgid "Version %1"
-msgstr "版本 %1"
-
-#: src/ui/MainWindow.cpp:2293
-msgid "Authors"
-msgstr "作者"
-
-#: src/ui/MainWindow.cpp:2350
-msgid "Need to Restart"
-msgstr "需要重启"
-
-#: src/ui/MainWindow.cpp:2351
-msgid ""
-"You have installed software packages that require a computer restart. Please "
-"restart the operating system as soon as possible to ensure the updates take "
-"full effect."
-msgstr "您已安装需要重启计算机的软件包，请尽快重启操作系统以确保更新完全生效。"
-
-#: src/ui/MainWindow.cpp:2401
-msgid ""
-"Update installation is pending. Restart your computer to complete the "
-"update. If you are not ready to restart, you can continue using your "
-"computer."
-msgstr ""
-"更新安装已挂起，请重启计算机后完成更新。如果还没有准备好重启，可以继续使用计"
-"算机。"
-
-#: src/ui/MainWindow.cpp:2423
-msgid "Dependency Error"
-msgstr "依赖错误"
-
-#: src/ui/MainWindow.cpp:2441
-msgid ""
-"Cannot remove protected packages or critical dependencies, removing them "
-"would break the system.\n"
-"\n"
-"%1"
-msgstr ""
-"无法移除受保护的软件包或关键依赖项，这么做会损坏操作系统。\n"
-"\n"
-"%1"
-
-#: src/ui/MainWindow.cpp:2442
-msgid "Protected Package Error"
-msgstr "受保护软件包错误"
-
-#: src/ui/MainWindow.cpp:2451
-msgid ""
-"Dependency resolution failed. The reasons are as follows:\n"
-"\n"
-msgstr ""
-"依赖解决失败，原因如下：\n"
-"\n"
-
-#: src/ui/MainWindow.cpp:2458
-msgid "Transaction Error"
-msgstr "事务错误"
-
-#: src/ui/MainWindow.cpp:2702
-msgid "Select RPM Package Files"
-msgstr "选择 RPM 软件包文件"
-
-#: src/ui/MainWindow.cpp:2704
-msgid "RPM Packages (*.rpm)"
-msgstr "RPM 软件包 (*.rpm)"
-
-#: src/ui/MainWindow.cpp:2710
-msgid "Download now and install on next reboot (offline update)?"
-msgstr "立即下载并在下次重启时安装（离线更新）？"
-
-#: src/ui/MainWindow.cpp:2711
-msgid "Installation Mode"
-msgstr "安装模式"
-
-#: src/ui/MainWindow.cpp:2712
-msgid "Install Now"
-msgstr "立即安装"
-
-#: src/ui/MainWindow.cpp:2724
-msgid ""
-"Failed to launch the Linglong Store.\n"
-"\n"
-"Please ensure that the linglong-store application is installed\n"
-"and available at %1."
-msgstr ""
-"无法启动玲珑商店。\n"
-"\n"
-"请确保已安装 linglong-store 应用程序，\n"
-"并且可通过 %1 访问。"
-
-#: src/ui/MainWindow.cpp:2736
-msgid "%1 package"
-msgid_plural "%1 packages"
-msgstr[0] "%1 个软件包"
-
-#: src/ui/MainWindow.cpp:2746 src/ui/FlatpakPage.cpp:735
-#: src/ui/FlatpakPage.cpp:1073
-msgid "%1 result"
-msgid_plural "%1 results"
-msgstr[0] "%1 个结果"
-
-#: src/ui/MainWindow.cpp:2847
-msgid "%1 update available"
-msgid_plural "%1 updates available"
-msgstr[0] "%1 个更新可用"
-
-#: src/ui/MainWindow.cpp:2872
-msgid "Downloading %1"
-msgstr "正在下载 %1"
-
-#: src/ui/MainWindow.cpp:2924
-msgid "Unknown"
-msgstr "未知"
-
-#: src/ui/MainWindow.cpp:2927
-msgid ""
-"The repository requests importing an RPM GPG key. Verify the key information "
-"before trusting it."
-msgstr "仓库请求导入一个 RPM GPG 密钥。在信任此密钥前，请验证密钥信息。"
-
-#: src/ui/MainWindow.cpp:2929
-msgid "Key ID: %1"
-msgstr "密钥 ID：%1"
-
-#: src/ui/MainWindow.cpp:2930
-msgid "User ID: %1"
-msgstr "用户 ID：%1"
-
-#: src/ui/MainWindow.cpp:2931
-msgid "Fingerprint: %1"
-msgstr "指纹：%1"
-
-#: src/ui/MainWindow.cpp:2932
-msgid "Key URL: %1"
-msgstr "密钥 URL：%1"
-
-#: src/ui/MainWindow.cpp:2933
-msgid "Created: %1"
-msgstr "创建于：%1"
-
-#: src/ui/MainWindow.cpp:2938
-msgid "Import RPM GPG Key"
-msgstr "导入 RPM GPG 密钥"
-
-#: src/ui/MainWindow.cpp:2939
-msgid "Import"
-msgstr "导入"
-
-#: src/ui/MainWindow.cpp:2939
-msgid "Do Not Import"
-msgstr "不导入"
-
-#: src/ui/MainWindow.cpp:2953 src/ui/MainWindow.cpp:2954
-#: src/ui/FlatpakPage.cpp:1183 src/ui/RepoView.cpp:145
-msgid "Error"
-msgstr "错误"
-
-#: src/ui/MainWindow.cpp:2967
-msgid "%1 updates"
-msgstr "%1 个更新"
-
-#: src/ui/MainWindow.cpp:2980
-msgid "Queue: %1 items"
-msgstr "队列: %1 项"
-
-#: src/ui/MainWindow.cpp:3055
-msgid "There are pending operations in the queue. Close anyway?"
-msgstr "队列中有待处理的操作。仍然关闭?"
-
-#: src/ui/MainWindow.cpp:3056
-msgid "Pending Operations"
-msgstr "待处理操作"
-
-#: src/ui/FlatpakPage.cpp:395
-msgid "Flatpak Apps"
-msgstr "Flatpak 应用"
-
-#: src/ui/FlatpakPage.cpp:399
-msgid "Flatpak Store"
-msgstr "Flatpak 商店"
-
-#: src/ui/FlatpakPage.cpp:460
-msgid "Filter installed Flatpak apps..."
-msgstr "筛选已安装 Flatpak 应用..."
-
-#: src/ui/FlatpakPage.cpp:467
-msgid "Uninstall Selected"
-msgstr "卸载选中"
-
-#: src/ui/FlatpakPage.cpp:513
-msgid "Search Flatpak store..."
-msgstr "搜索 Flatpak 商店..."
-
-#: src/ui/FlatpakPage.cpp:519 src/ui/FlatpakPage.cpp:1040
-msgid "All Remotes"
-msgstr "所有远程源"
-
-#: src/ui/FlatpakPage.cpp:524 src/ui/FlatpakPage.cpp:1221
-msgid "Install Selected"
-msgstr "安装选中"
-
-#: src/ui/FlatpakPage.cpp:669
-msgid "Back to List"
-msgstr "返回列表"
-
-#: src/ui/FlatpakPage.cpp:707 src/ui/FlatpakPage.cpp:995
-msgid "Loading installed Flatpak apps..."
-msgstr "加载已安装 Flatpak 应用..."
-
-#: src/ui/FlatpakPage.cpp:711
-msgid "Search the Flatpak store"
-msgstr "搜索 Flatpak 商店"
-
-#: src/ui/FlatpakPage.cpp:747
-msgid "Do you want to keep the data for %1 or permanently delete it?"
-msgstr "要对 %1 保留数据还是彻底删除数据？"
-
-#: src/ui/FlatpakPage.cpp:748
-msgid "Delete Files"
-msgstr "删除文件"
-
-#: src/ui/FlatpakPage.cpp:748
-msgid "Keep Files"
-msgstr "保留文件"
-
-#: src/ui/FlatpakPage.cpp:796
-msgid "Loading popular Flatpak apps..."
-msgstr "正在加载热门 Flatpak 应用..."
-
-#: src/ui/FlatpakPage.cpp:811
-msgid "Searching for '%1'..."
-msgstr "搜索 '%1' 中..."
-
-#: src/ui/FlatpakPage.cpp:896
-msgid "Application ID: %1"
-msgstr "应用 ID: %1"
-
-#: src/ui/FlatpakPage.cpp:897
-msgid "Version: %1"
-msgstr "版本: %1"
-
-#: src/ui/FlatpakPage.cpp:898
-msgid "Branch: %1"
-msgstr "分支: %1"
-
-#: src/ui/FlatpakPage.cpp:899 src/ui/FlatpakPage.cpp:1032
-msgid "Remote: %1"
-msgstr "远程源: %1"
-
-#: src/ui/FlatpakPage.cpp:900
-msgid "Installation: %1"
-msgstr "安装类型: %1"
-
-#: src/ui/FlatpakPage.cpp:902
-msgid "Size: %1"
-msgstr "大小: %1"
-
-#: src/ui/FlatpakPage.cpp:907 src/ui/PackageInfoWidget.cpp:228
-msgid "<i>No description available.</i>"
-msgstr "<i>暂无描述。</i>"
-
-#: src/ui/FlatpakPage.cpp:942
-msgid "Installing..."
-msgstr "安装中..."
-
-#: src/ui/FlatpakPage.cpp:957
-msgid "Uninstalling..."
-msgstr "卸载中..."
-
-#: src/ui/FlatpakPage.cpp:970
-msgid "Updating..."
-msgstr "更新中..."
-
-#: src/ui/FlatpakPage.cpp:1019
-msgid "%1 app installed, %2 update available"
-msgid_plural "%1 apps installed, %2 updates available"
-msgstr[0] "已安装 %1 个应用，%2 个更新可用"
-
-#: src/ui/FlatpakPage.cpp:1023
-msgid "%1 app installed"
-msgid_plural "%1 apps installed"
-msgstr[0] "已安装 %1 个应用"
-
-#: src/ui/FlatpakPage.cpp:1102
-msgid "Popular Flatpak apps: %1"
-msgstr "热门 Flatpak 应用：%1"
-
-#: src/ui/FlatpakPage.cpp:1111
-msgid "Operation: %1"
-msgstr "操作: %1"
-
-#: src/ui/FlatpakPage.cpp:1166
-msgid "Operation failed."
-msgstr "操作失败。"
-
-#: src/ui/FlatpakPage.cpp:1176
-msgid "Flatpak Operation Error"
-msgstr "Flatpak 操作错误"
-
-#: src/ui/FlatpakPage.cpp:1184
-msgid "Flatpak Error"
-msgstr "Flatpak 错误"
-
-#: src/ui/FlatpakPage.cpp:1220
-msgid "Install %1 selected Flatpak application?"
-msgid_plural "Install %1 selected Flatpak applications?"
-msgstr[0] "安装选中的 %1 个 Flatpak 应用？"
-
-#: src/ui/FlatpakPage.cpp:1227
-msgid "Installing %1 application..."
-msgid_plural "Installing %1 applications..."
-msgstr[0] "正在安装 %1 个应用..."
-
-#: src/ui/FlatpakPage.cpp:1252
-msgid "Uninstalling %1 application..."
-msgid_plural "Uninstalling %1 applications..."
-msgstr[0] "正在卸载 %1 个应用..."
-
-#: src/ui/RepoView.cpp:72
-msgid "Default"
-msgstr "默认"
-
-#: src/ui/RepoView.cpp:72
-msgid "Priority: %1"
-msgstr "优先级: %1"
-
-#: src/ui/RepoView.cpp:78
-msgid "Enabled"
-msgstr "已启用"
-
-#: src/ui/RepoView.cpp:78
-msgid "Disabled"
-msgstr "已禁用"
-
-#: src/ui/RepoView.cpp:142
-msgid "Failed to enable repository '%1'."
-msgstr "启用仓库 '%1' 失败。"
-
-#: src/ui/RepoView.cpp:143
-msgid "Failed to disable repository '%1'."
-msgstr "禁用仓库 '%1' 失败。"
-
-#: src/ui/RepoView.cpp:167 src/ui/RepoView.cpp:171
-msgid "Disable Repository"
-msgstr "禁用软件仓库"
-
-#: src/ui/RepoView.cpp:170
-msgid "Disable repository '%1'?"
-msgstr "禁用软件仓库 '%1'?"
-
-#: src/ui/RepoView.cpp:183 src/ui/RepoView.cpp:187
-msgid "Enable Repository"
-msgstr "启用软件仓库"
-
-#: src/ui/RepoView.cpp:186
-msgid "Enable repository '%1'?"
-msgstr "启用软件仓库 '%1'?"
-
-#: src/ui/PackageInfoWidget.cpp:76
-msgid "Version:"
-msgstr "版本:"
-
-#: src/ui/PackageInfoWidget.cpp:77
-msgid "Repository:"
-msgstr "软件仓库:"
-
-#: src/ui/PackageInfoWidget.cpp:78
-msgid "Size:"
-msgstr "大小:"
-
-#: src/ui/PackageInfoWidget.cpp:79
-msgid "License:"
-msgstr "许可证:"
-
-#: src/ui/PackageInfoWidget.cpp:80
-msgid "URL:"
-msgstr "网址:"
-
-#: src/ui/PackageInfoWidget.cpp:81
-msgid "Status:"
-msgstr "状态:"
-
-#: src/ui/PackageInfoWidget.cpp:146
-msgid "Provides"
-msgstr "提供"
-
-#: src/ui/PackageInfoWidget.cpp:151
-msgid "Changelog"
-msgstr "更新日志"
-
-#: src/ui/PackageInfoWidget.cpp:156
-msgid "Files"
-msgstr "文件"
-
-#: src/ui/PackageInfoWidget.cpp:207
-msgid "Update Available"
-msgstr "有可用更新"
-
-#: src/ui/PackageInfoWidget.cpp:210
-msgid "Downgrade Available"
-msgstr "有可降级版本"
-
-#: src/ui/PackageInfoWidget.cpp:231 src/ui/PackageInfoWidget.cpp:232
-#: src/ui/PackageInfoWidget.cpp:233 src/ui/PackageInfoWidget.cpp:234
-msgid "<i>Loading...</i>"
-msgstr "<i>加载中...</i>"
-
-#: src/ui/PackageInfoWidget.cpp:254
-msgid "<i>No dependencies.</i>"
-msgstr "<i>无依赖。</i>"
-
-#: src/ui/PackageInfoWidget.cpp:261
-msgid "<i>No provides.</i>"
-msgstr "<i>无提供。</i>"
-
-#: src/ui/PackageInfoWidget.cpp:268
-msgid "<i>No changelog available.</i>"
-msgstr "<i>暂无更新日志。</i>"
-
-#: src/ui/PackageInfoWidget.cpp:275
-msgid "<i>No file list available.</i>"
-msgstr "<i>暂无文件列表。</i>"
-
-#: src/main.cpp:162 checker/NotifierItem.cpp:19
-msgid "Miryu Software Center"
-msgstr "Miryu 软件中心"
-
-#: src/main.cpp:164
-msgid ""
-"A modern RPM package manager powered by dnf5daemon, built with Qt6 and KDE "
-"Frameworks 6."
-msgstr ""
-"基于 dnf5daemon 的现代 RPM 软件包管理器，使用 Qt6 和 KDE Frameworks 6 构建。"
-
-#: src/main.cpp:192
-msgid "Install the specified RPM file(s)"
-msgstr "安装指定的 RPM 文件"
-
-#: src/main.cpp:198
-msgid "Open the updates page and start updating"
-msgstr "打开更新页面并开始更新"
-
-#: src/main.cpp:204
-msgid "Open the updates page"
-msgstr "打开更新页面"
-
-#: src/main.cpp:208
-msgid "RPM package files to install"
-msgstr "要安装的 RPM 软件包文件"
-
-#: src/main.cpp:246
-msgid ""
-"Failed to connect to dnf5daemon-server.\n"
-"\n"
-"Please ensure the dnf5daemon-server service is running:\n"
-"\n"
-"  systemctl start dnf5daemon-server\n"
-"\n"
-"If you don't have it installed, install it with:\n"
-"  dnf install dnf5daemon-server"
-msgstr ""
-"连接 dnf5daemon-server 失败。\n"
-"\n"
-"请确保 dnf5daemon-server 服务正在运行：\n"
-"\n"
-"  systemctl start dnf5daemon-server\n"
-"\n"
-"如果未安装，请使用以下命令安装：\n"
-"  dnf install dnf5daemon-server"
-
-#: src/main.cpp:252
-msgid "D-Bus error details:"
-msgstr "D-Bus 错误详情："
-
-#: src/main.cpp:255
-msgid "Connection Error"
-msgstr "连接错误"
-
-#: checker/NotifierItem.cpp:21
-msgid "Updates Available"
-msgstr "有可用更新"
-
-# System tray entry of miryu-software-check + "--update" option
-#: checker/NotifierItem.cpp:38
-msgid "Open Miryu Software Center"
-msgstr "打开 Miryu 软件中心"
-
-#: checker/NotifierItem.cpp:47
-msgid "Start Updates"
-msgstr "开始更新"
-
-#: checker/NotifierItem.cpp:64
-msgid "Quit"
-msgstr "退出"
-
-#: checker/main.cpp:47 checker/main.cpp:54
-msgid "Miryu Update Checker"
-msgstr "Miryu 更新检查器"
-
-#: checker/main.cpp:56
-msgid "Checks for available RPM and Flatpak updates and notifies the user."
-msgstr "检查可用的 RPM 和 Flatpak 更新并通知用户。"
-
-#: checker/main.cpp:66
-msgid "Delay checking for updates by N seconds"
-msgstr "延迟 N 秒后检查更新"
-
-#: checker/main.cpp:73
-msgid "Check immediately and ignore the configured notification interval"
-msgstr "立即检查并忽略已配置的通知间隔"
-
-#: checker/main.cpp:78
-msgid "Replace an existing instance"
-msgstr "替换现有实例"
-
-#: checker/UpdateCheckNotifier.cpp:260
-msgid "%1 RPM package(s) and/or %2 Flatpak package(s) available for update"
-msgstr "%1个RPM软件包和%2个Flatpak软件包更新可用"
-
-#: checker/UpdateCheckNotifier.cpp:263
-msgid "%1 RPM package(s) available for update"
-msgstr "%1个RPM软件包更新可用"
-
-#: checker/UpdateCheckNotifier.cpp:265
-msgid "%1 Flatpak package(s) available for update"
-msgstr "%1个Flatpak软件包更新可用"
-
-#: checker/UpdateCheckNotifier.cpp:292
-msgid "View Updates"
-msgstr "查看更新"
+"miryu-software-check 向您通知可用更新的频率。\n"
+"更改将在更新检查器下次运行时生效（例如登录时）。"
 
 #~ msgid "Update All"
 #~ msgstr "全部更新"
@@ -1978,7 +1978,7 @@ msgstr "查看更新"
 #~ "Cannot remove protected packages or critical dependencies.\n"
 #~ "\n"
 #~ msgstr ""
-#~ "无法移除受保护的软件包或关键依赖项。\n"
+#~ "无法卸载受保护的软件包或关键依赖项。\n"
 #~ "\n"
 
 #~ msgid ""

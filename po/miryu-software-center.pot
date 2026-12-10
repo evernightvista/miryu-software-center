@@ -6,15 +6,98 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: miryu-software-center 45.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/miryugaming/miryu-software-center/"
-"issues\n"
-"POT-Creation-Date: 2026-12-06 12:40+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/miryugaming/miryu-software-center/issues\n"
+"POT-Creation-Date: 2026-12-10 09:04+0800\n"
 "PO-Revision-Date: 2026-11-23 12:30+0800\n"
 "Last-Translator: KairikiFedora <kairiki@evernightfedora.org>\n"
 "Language-Team: Miryu translators\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: checker/NotifierItem.cpp:19 src/main.cpp:162
+msgid "Miryu Software Center"
+msgstr ""
+
+#: checker/NotifierItem.cpp:21
+msgid "Updates Available"
+msgstr ""
+
+#: checker/NotifierItem.cpp:38
+msgid "Open Miryu Software Center"
+msgstr ""
+
+#: checker/NotifierItem.cpp:47
+msgid "Start Updates"
+msgstr ""
+
+#: checker/NotifierItem.cpp:64
+msgid "Quit"
+msgstr ""
+
+#: checker/UpdateCheckNotifier.cpp:268
+msgid "%1 RPM package(s) and/or %2 Flatpak package(s) available for update"
+msgstr ""
+
+#: checker/UpdateCheckNotifier.cpp:271
+msgid "%1 RPM package(s) available for update"
+msgstr ""
+
+#: checker/UpdateCheckNotifier.cpp:273
+msgid "%1 Flatpak package(s) available for update"
+msgstr ""
+
+#: checker/UpdateCheckNotifier.cpp:300
+msgid "View Updates"
+msgstr ""
+
+#: checker/main.cpp:47 checker/main.cpp:54
+msgid "Miryu Update Checker"
+msgstr ""
+
+#: checker/main.cpp:56
+msgid "Checks for available RPM and Flatpak updates and notifies the user."
+msgstr ""
+
+#: checker/main.cpp:66
+msgid "Delay checking for updates by N seconds"
+msgstr ""
+
+#: checker/main.cpp:73
+msgid "Check immediately and ignore the configured notification interval"
+msgstr ""
+
+#: checker/main.cpp:78
+msgid "Replace an existing instance"
+msgstr ""
+
+#: src/core/AppImageManager.cpp:222
+msgid ""
+"The AppImage file no longer exists:\n"
+"%1"
+msgstr ""
+
+#: src/core/AppImageManager.cpp:235
+msgid "Failed to launch \"%1\"."
+msgstr ""
+
+#: src/core/AppImageManager.cpp:249
+msgid ""
+"miryu-app-launcher-cli was not found, so the AppImage integration could not "
+"be removed."
+msgstr ""
+
+#: src/core/AppImageManager.cpp:264
+msgid "Failed to remove \"%1\": %2"
+msgstr ""
+
+#: src/core/AppImageManager.cpp:277
+msgid "Removed \"%1\"."
+msgstr ""
+
+#: src/core/AppImageManager.cpp:281
+msgid "Failed to remove \"%1\"."
+msgstr ""
 
 #: src/core/Backend.cpp:32
 msgid "scriptlet %1"
@@ -170,81 +253,6 @@ msgstr ""
 msgid "Failed to open dnf5daemon session (no error details available)"
 msgstr ""
 
-#: src/core/Enums.h:94 src/core/Enums.h:106 src/ui/ProgressDialog.cpp:54
-msgid "Processing"
-msgstr ""
-
-#: src/core/Enums.h:95
-msgid "Installing"
-msgstr ""
-
-#: src/core/Enums.h:96
-msgid "Upgrading"
-msgstr ""
-
-#: src/core/Enums.h:97
-msgid "Downgrading"
-msgstr ""
-
-#: src/core/Enums.h:98
-msgid "Reinstalling"
-msgstr ""
-
-#: src/core/Enums.h:99
-msgid "Removing"
-msgstr ""
-
-#: src/core/Enums.h:100
-msgid "Replacing"
-msgstr ""
-
-#: src/core/Enums.h:101
-msgid "Changing reason for"
-msgstr ""
-
-#: src/core/Enums.h:102
-msgid "Enabling"
-msgstr ""
-
-#: src/core/Enums.h:103
-msgid "Disabling"
-msgstr ""
-
-#: src/core/Enums.h:104
-msgid "Resetting"
-msgstr ""
-
-#: src/core/TransactionManager.cpp:253
-msgid "Transaction resolving failed"
-msgstr ""
-
-#: src/core/TransactionManager.cpp:361 src/core/TransactionManager.cpp:422
-#: src/core/TransactionManager.cpp:479 src/core/TransactionManager.cpp:570
-msgid ""
-"Dependencies not resolved. Please resolve the dependency issues and try "
-"updating again."
-msgstr ""
-
-#: src/core/TransactionManager.cpp:441 src/core/TransactionManager.cpp:583
-msgid ""
-"The transaction resolved to no changes. The requested packages may already "
-"be up to date or could not be matched against installed packages."
-msgstr ""
-
-#: src/core/TransactionManager.cpp:538
-msgid "Transaction execution failed"
-msgstr ""
-
-#: src/core/TransactionManager.cpp:598
-msgid ""
-"The connection to dnf5daemon-server was interrupted while preparing the "
-"transaction. Please try again."
-msgstr ""
-
-#: src/core/TransactionManager.cpp:601
-msgid "Failed to prepare transaction"
-msgstr ""
-
 #: src/core/Dnf5DaemonClient.cpp:62
 msgid ""
 "The connection to the system D-Bus / dnf5daemon-server was lost (\"%1\"). "
@@ -319,124 +327,160 @@ msgid ""
 "The dnf5daemon-server did not confirm the transaction. Please try again."
 msgstr ""
 
-#: src/core/AppImageManager.cpp:222
+#: src/core/Enums.h:96 src/core/Enums.h:109 src/ui/ProgressDialog.cpp:54
+msgid "Processing"
+msgstr ""
+
+#: src/core/Enums.h:97
+msgid "Installing"
+msgstr ""
+
+#: src/core/Enums.h:98
+msgid "Upgrading"
+msgstr ""
+
+#: src/core/Enums.h:99
+msgid "Downgrading"
+msgstr ""
+
+#: src/core/Enums.h:100
+msgid "Reinstalling"
+msgstr ""
+
+#: src/core/Enums.h:102
+msgid "Removing"
+msgstr ""
+
+#: src/core/Enums.h:103
+msgid "Replacing"
+msgstr ""
+
+#: src/core/Enums.h:104
+msgid "Changing reason for"
+msgstr ""
+
+#: src/core/Enums.h:105
+msgid "Enabling"
+msgstr ""
+
+#: src/core/Enums.h:106
+msgid "Disabling"
+msgstr ""
+
+#: src/core/Enums.h:107
+msgid "Resetting"
+msgstr ""
+
+#: src/core/TransactionManager.cpp:253
+msgid "Transaction resolving failed"
+msgstr ""
+
+#: src/core/TransactionManager.cpp:361 src/core/TransactionManager.cpp:422
+#: src/core/TransactionManager.cpp:479 src/core/TransactionManager.cpp:570
 msgid ""
-"The AppImage file no longer exists:\n"
-"%1"
+"Dependencies not resolved. Please resolve the dependency issues and try "
+"updating again."
 msgstr ""
 
-#: src/core/AppImageManager.cpp:235
-msgid "Failed to launch \"%1\"."
-msgstr ""
-
-#: src/core/AppImageManager.cpp:249
+#: src/core/TransactionManager.cpp:441 src/core/TransactionManager.cpp:583
 msgid ""
-"miryu-app-launcher-cli was not found, so the AppImage integration could not "
-"be removed."
+"The transaction resolved to no changes. The requested packages may already "
+"be up to date or could not be matched against installed packages."
 msgstr ""
 
-#: src/core/AppImageManager.cpp:264
-msgid "Failed to remove \"%1\": %2"
+#: src/core/TransactionManager.cpp:538
+msgid "Transaction execution failed"
 msgstr ""
 
-#: src/core/AppImageManager.cpp:277
-msgid "Removed \"%1\"."
-msgstr ""
-
-#: src/core/AppImageManager.cpp:281
-msgid "Failed to remove \"%1\"."
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:129
-msgid "Search integrated AppImages..."
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:136 src/ui/FlatpakPage.cpp:627
-#: src/ui/FlatpakPage.cpp:763
-msgid "Run"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:137
-msgid "Launch the selected AppImage"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:142 src/ui/AppImagePage.cpp:272
-#: src/ui/FlatpakPage.cpp:619 src/ui/FlatpakPage.cpp:748
-#: src/ui/FlatpakPage.cpp:780 src/ui/FlatpakPage.cpp:851
-#: src/ui/FlatpakPage.cpp:1155 src/ui/FlatpakPage.cpp:1171
-msgid "Uninstall"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:143
-msgid "Remove the selected AppImage integration"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:212
+#: src/core/TransactionManager.cpp:598
 msgid ""
-"No integrated AppImages were found. Integrate AppImages with Miryu App "
-"Launcher first."
+"The connection to dnf5daemon-server was interrupted while preparing the "
+"transaction. Please try again."
 msgstr ""
 
-#: src/ui/AppImagePage.cpp:214
-msgid "No AppImages match the search."
+#: src/core/TransactionManager.cpp:601
+msgid "Failed to prepare transaction"
 msgstr ""
 
-#: src/ui/AppImagePage.cpp:217
-msgid "%1 integrated AppImage"
-msgid_plural "%1 integrated AppImages"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ui/AppImagePage.cpp:254
-msgid "Run AppImage"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:256
-msgid "Started \"%1\"."
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:270
-msgid "Remove the desktop integration for \"%1\" and delete the AppImage file?"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:271 src/ui/AppImagePage.cpp:289
-msgid "Uninstall AppImage"
-msgstr ""
-
-#: src/ui/AppImagePage.cpp:278
-msgid "Removing \"%1\"..."
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:37
-#: src/ui/UpdateNotifySettingsDialog.cpp:44 src/ui/MainWindow.cpp:795
-msgid "Check Update Frequency Settings"
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:52
-msgid "Daily"
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:54
-msgid "Weekly"
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:56
-msgid "Monthly"
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:58
-msgid "Never"
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:60
-msgid "Update Notification Frequency"
-msgstr ""
-
-#: src/ui/UpdateNotifySettingsDialog.cpp:67
+#: src/main.cpp:164
 msgid ""
-"How often miryu-software-check may notify you about available updates.\n"
-"The change takes effect the next time the update checker runs (e.g. at "
-"login)."
+"A modern RPM package manager powered by dnf5daemon, built with Qt6 and KDE "
+"Frameworks 6."
+msgstr ""
+
+#: src/main.cpp:192
+msgid "Install the specified RPM file(s)"
+msgstr ""
+
+#: src/main.cpp:198
+msgid "Open the updates page and start updating"
+msgstr ""
+
+#: src/main.cpp:204
+msgid "Open the updates page"
+msgstr ""
+
+#: src/main.cpp:208
+msgid "RPM package files to install"
+msgstr ""
+
+#: src/main.cpp:246
+msgid ""
+"Failed to connect to dnf5daemon-server.\n"
+"\n"
+"Please ensure the dnf5daemon-server service is running:\n"
+"\n"
+"  systemctl start dnf5daemon-server\n"
+"\n"
+"If you don't have it installed, install it with:\n"
+"  dnf install dnf5daemon-server"
+msgstr ""
+
+#: src/main.cpp:252
+msgid "D-Bus error details:"
+msgstr ""
+
+#: src/main.cpp:255
+msgid "Connection Error"
+msgstr ""
+
+#: src/models/PackageModel.cpp:176 src/models/QueueModel.cpp:165
+#: src/ui/FlatpakPage.cpp:323 src/ui/FlatpakPage.cpp:614
+#: src/ui/FlatpakPage.cpp:858 src/ui/FlatpakPage.cpp:1152
+#: src/ui/FlatpakPage.cpp:1169 src/ui/PackageInfoWidget.cpp:93
+#: src/ui/TransactionResultDialog.cpp:155
+msgid "Install"
+msgstr ""
+
+#: src/models/PackageModel.cpp:177 src/models/QueueModel.cpp:166
+#: src/ui/FlatpakPage.cpp:317 src/ui/FlatpakPage.cpp:623
+#: src/ui/FlatpakPage.cpp:771 src/ui/FlatpakPage.cpp:1158
+#: src/ui/FlatpakPage.cpp:1173 src/ui/PackageInfoWidget.cpp:96
+#: src/ui/TransactionResultDialog.cpp:277
+msgid "Update"
+msgstr ""
+
+#: src/models/PackageModel.cpp:178 src/models/QueueModel.cpp:167
+#: src/ui/MainWindow.cpp:559 src/ui/PackageInfoWidget.cpp:95
+#: src/ui/QueueView.cpp:183 src/ui/TransactionResultDialog.cpp:159
+msgid "Remove"
+msgstr ""
+
+#: src/models/PackageModel.cpp:179 src/models/QueueModel.cpp:168
+#: src/ui/PackageInfoWidget.cpp:97 src/ui/QueueView.cpp:171
+#: src/ui/TransactionResultDialog.cpp:157
+msgid "Downgrade"
+msgstr ""
+
+#: src/models/PackageModel.cpp:180 src/models/QueueModel.cpp:169
+#: src/ui/PackageInfoWidget.cpp:94 src/ui/QueueView.cpp:163
+#: src/ui/TransactionResultDialog.cpp:158
+msgid "Reinstall"
+msgstr ""
+
+#: src/models/PackageModel.cpp:181 src/models/QueueModel.cpp:170
+#: src/ui/AdvancedOpsDialog.cpp:271
+msgid "Sync"
 msgstr ""
 
 #: src/ui/AdvancedOpsDialog.cpp:84 src/ui/AdvancedOpsDialog.cpp:92
@@ -518,8 +562,8 @@ msgid ""
 "repositories. Continue?"
 msgstr ""
 
-#: src/ui/AdvancedOpsDialog.cpp:251 src/ui/MainWindow.cpp:767
-#: src/ui/FlatpakPage.cpp:472 src/ui/FlatpakPage.cpp:529
+#: src/ui/AdvancedOpsDialog.cpp:251 src/ui/FlatpakPage.cpp:472
+#: src/ui/FlatpakPage.cpp:529 src/ui/MainWindow.cpp:767
 msgid "Refresh"
 msgstr ""
 
@@ -527,11 +571,6 @@ msgstr ""
 msgid ""
 "This will synchronise all installed packages to the latest version available "
 "in the repositories. Continue?"
-msgstr ""
-
-#: src/ui/AdvancedOpsDialog.cpp:271 src/models/QueueModel.cpp:170
-#: src/models/PackageModel.cpp:181
-msgid "Sync"
 msgstr ""
 
 #: src/ui/AdvancedOpsDialog.cpp:289
@@ -634,272 +673,254 @@ msgstr ""
 msgid "Command Start Failed"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:84 src/ui/SettingsDialog.cpp:92
-msgid "Settings"
+#: src/ui/AppImagePage.cpp:129
+msgid "Search integrated AppImages..."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:93 src/ui/MainWindow.cpp:602
-#: src/ui/MainWindow.cpp:695 src/ui/MainWindow.cpp:875
-msgid "Repositories"
+#: src/ui/AppImagePage.cpp:136 src/ui/FlatpakPage.cpp:627
+#: src/ui/FlatpakPage.cpp:763
+msgid "Run"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:110
-msgid "Defaults"
+#: src/ui/AppImagePage.cpp:137
+msgid "Launch the selected AppImage"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:145
-msgid "Flatpak Settings"
+#: src/ui/AppImagePage.cpp:142 src/ui/AppImagePage.cpp:272
+#: src/ui/FlatpakPage.cpp:619 src/ui/FlatpakPage.cpp:748
+#: src/ui/FlatpakPage.cpp:780 src/ui/FlatpakPage.cpp:851
+#: src/ui/FlatpakPage.cpp:1155 src/ui/FlatpakPage.cpp:1171
+msgid "Uninstall"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:152
-msgid "Default Location"
+#: src/ui/AppImagePage.cpp:143
+msgid "Remove the selected AppImage integration"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:153
+#: src/ui/AppImagePage.cpp:212
 msgid ""
-"Whether new Flatpak installs default to the user or system installation."
+"No integrated AppImages were found. Integrate AppImages with Miryu App "
+"Launcher first."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:157
-msgid "Default Remote Repository"
+#: src/ui/AppImagePage.cpp:214
+msgid "No AppImages match the search."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:158
-msgid "Remote repository name used for Flatpak operations by default."
+#: src/ui/AppImagePage.cpp:217
+msgid "%1 integrated AppImage"
+msgid_plural "%1 integrated AppImages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/AppImagePage.cpp:254
+msgid "Run AppImage"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:163
-msgid "Metadata Settings"
+#: src/ui/AppImagePage.cpp:256
+msgid "Started \"%1\"."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:169 src/ui/SettingsDialog.cpp:188
-msgid " minutes"
+#: src/ui/AppImagePage.cpp:270
+msgid "Remove the desktop integration for \"%1\" and delete the AppImage file?"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:171
-msgid "Min Refresh Interval"
+#: src/ui/AppImagePage.cpp:271 src/ui/AppImagePage.cpp:289
+msgid "Uninstall AppImage"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:172
-msgid "Minimum interval between automatic repository metadata refreshes."
+#: src/ui/AppImagePage.cpp:278
+msgid "Removing \"%1\"..."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:177
-msgid "Updater Settings"
+#: src/ui/FlatpakPage.cpp:320 src/ui/MainWindow.cpp:317
+#: src/ui/PackageInfoWidget.cpp:201
+msgid "Installed"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:182
-msgid "e.g. /usr/bin/dnfdragora"
+#: src/ui/FlatpakPage.cpp:395
+msgid "Flatpak Apps"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:183
-msgid "Custom System Updater Path"
+#: src/ui/FlatpakPage.cpp:399
+msgid "Flatpak Store"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:184
-msgid ""
-"Full path to an external system updater to launch instead of the built-in "
-"one."
+#: src/ui/FlatpakPage.cpp:434 src/ui/MainWindow.cpp:1073
+#: src/ui/MainWindow.cpp:1513
+msgid "Loading..."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:190
-msgid "Check Update Interval"
+#: src/ui/FlatpakPage.cpp:460
+msgid "Filter installed Flatpak apps..."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:191
-msgid "How often Miryu checks for available RPM updates in the background."
+#: src/ui/FlatpakPage.cpp:467
+msgid "Uninstall Selected"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:194
-msgid "Show Tray Icon"
+#: src/ui/FlatpakPage.cpp:513
+msgid "Search Flatpak store..."
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:199
-msgid "Show a system tray icon while Miryu is running."
+#: src/ui/FlatpakPage.cpp:519 src/ui/FlatpakPage.cpp:1040
+msgid "All Remotes"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:201
-msgid "Dark Tray Icon"
+#: src/ui/FlatpakPage.cpp:524 src/ui/FlatpakPage.cpp:1221
+msgid "Install Selected"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:204
-msgid "Use a dark tray icon for better visibility on light panels."
+#: src/ui/FlatpakPage.cpp:657 src/ui/MainWindow.cpp:327
+#: src/ui/PackageInfoWidget.cpp:136
+msgid "Description"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:234
-msgid "Repository Management"
+#: src/ui/FlatpakPage.cpp:669
+msgid "Back to List"
 msgstr ""
 
-#: src/ui/SettingsDialog.cpp:239
-msgid ""
-"Repository enable / disable management is performed from the main "
-"Repositories page in the sidebar.\n"
-"\n"
-"Use the sidebar \"Repositories\" entry to view, enable or disable individual "
-"software repositories and to refresh their metadata."
+#: src/ui/FlatpakPage.cpp:707 src/ui/FlatpakPage.cpp:995
+msgid "Loading installed Flatpak apps..."
 msgstr ""
 
-#: src/ui/PackageView.cpp:174 src/ui/QueueView.cpp:68
-#: src/ui/TransactionResultDialog.cpp:212
-#: src/ui/TransactionResultDialog.cpp:326 src/ui/PackageInfoWidget.cpp:141
-msgid "Dependencies"
+#: src/ui/FlatpakPage.cpp:711
+msgid "Search the Flatpak store"
 msgstr ""
 
-#: src/ui/PackageView.cpp:322
-msgid "Install Selected (%1)"
+#: src/ui/FlatpakPage.cpp:735 src/ui/FlatpakPage.cpp:1073
+#: src/ui/MainWindow.cpp:2746
+msgid "%1 result"
+msgid_plural "%1 results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/FlatpakPage.cpp:747
+msgid "Do you want to keep the data for %1 or permanently delete it?"
 msgstr ""
 
-#: src/ui/PackageView.cpp:336
-msgid "Update Selected (%1)"
+#: src/ui/FlatpakPage.cpp:748
+msgid "Delete Files"
 msgstr ""
 
-#: src/ui/PackageView.cpp:350
-msgid "Remove Selected (%1)"
+#: src/ui/FlatpakPage.cpp:748
+msgid "Keep Files"
 msgstr ""
 
-#: src/ui/PackageView.cpp:363
-msgid "Copy Selected Package Names"
+#: src/ui/FlatpakPage.cpp:796
+msgid "Loading popular Flatpak apps..."
 msgstr ""
 
-#: src/ui/PackageView.cpp:384 src/ui/QueueView.cpp:193
-msgid "Remove from Queue"
+#: src/ui/FlatpakPage.cpp:811
+msgid "Searching for '%1'..."
 msgstr ""
 
-#: src/ui/PackageView.cpp:396
-msgid "Queue for Reinstall"
+#: src/ui/FlatpakPage.cpp:896
+msgid "Application ID: %1"
 msgstr ""
 
-#: src/ui/PackageView.cpp:402 src/ui/PackageView.cpp:426
-msgid "Queue for Downgrade"
+#: src/ui/FlatpakPage.cpp:897
+msgid "Version: %1"
 msgstr ""
 
-#: src/ui/PackageView.cpp:408
-msgid "Queue for Removal"
+#: src/ui/FlatpakPage.cpp:898
+msgid "Branch: %1"
 msgstr ""
 
-#: src/ui/PackageView.cpp:414
-msgid "Queue for Installation"
+#: src/ui/FlatpakPage.cpp:899 src/ui/FlatpakPage.cpp:1032
+msgid "Remote: %1"
 msgstr ""
 
-#: src/ui/PackageView.cpp:420
-msgid "Queue for Update"
+#: src/ui/FlatpakPage.cpp:900
+msgid "Installation: %1"
 msgstr ""
 
-#: src/ui/PackageView.cpp:435
-msgid "Copy Package Name"
+#: src/ui/FlatpakPage.cpp:902
+msgid "Size: %1"
 msgstr ""
 
-#: src/ui/QueueView.cpp:163 src/ui/TransactionResultDialog.cpp:158
-#: src/ui/PackageInfoWidget.cpp:94 src/models/QueueModel.cpp:169
-#: src/models/PackageModel.cpp:180
-msgid "Reinstall"
+#: src/ui/FlatpakPage.cpp:907 src/ui/PackageInfoWidget.cpp:228
+msgid "<i>No description available.</i>"
 msgstr ""
 
-#: src/ui/QueueView.cpp:171 src/ui/TransactionResultDialog.cpp:157
-#: src/ui/PackageInfoWidget.cpp:97 src/models/QueueModel.cpp:168
-#: src/models/PackageModel.cpp:179
-msgid "Downgrade"
+#: src/ui/FlatpakPage.cpp:942
+msgid "Installing..."
 msgstr ""
 
-#: src/ui/QueueView.cpp:183 src/ui/TransactionResultDialog.cpp:159
-#: src/ui/MainWindow.cpp:559 src/ui/PackageInfoWidget.cpp:95
-#: src/models/QueueModel.cpp:167 src/models/PackageModel.cpp:178
-msgid "Remove"
+#: src/ui/FlatpakPage.cpp:957
+msgid "Uninstalling..."
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:58
-msgid "Transaction Summary"
+#: src/ui/FlatpakPage.cpp:970
+msgid "Updating..."
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:69
-msgid "The following operations will be performed:"
+#: src/ui/FlatpakPage.cpp:1019
+msgid "%1 app installed, %2 update available"
+msgid_plural "%1 apps installed, %2 updates available"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/FlatpakPage.cpp:1023
+msgid "%1 app installed"
+msgid_plural "%1 apps installed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/FlatpakPage.cpp:1102
+msgid "Popular Flatpak apps: %1"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:75
-msgid "Warnings"
+#: src/ui/FlatpakPage.cpp:1111
+msgid "Operation: %1"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:109
-#: src/ui/TransactionResultDialog.cpp:112
-msgid "Package"
+#: src/ui/FlatpakPage.cpp:1166
+msgid "Operation failed."
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:109
-#: src/ui/TransactionResultDialog.cpp:112 src/ui/RepoView.cpp:137
-msgid "Repository"
+#: src/ui/FlatpakPage.cpp:1176
+msgid "Flatpak Operation Error"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:110
-msgid "Freed Space"
+#: src/ui/FlatpakPage.cpp:1183 src/ui/MainWindow.cpp:2953
+#: src/ui/MainWindow.cpp:2954 src/ui/RepoView.cpp:145
+msgid "Error"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:113
-msgid "Download Size"
+#: src/ui/FlatpakPage.cpp:1184
+msgid "Flatpak Error"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:113
-msgid "Install Size"
+#: src/ui/FlatpakPage.cpp:1220
+msgid "Install %1 selected Flatpak application?"
+msgid_plural "Install %1 selected Flatpak applications?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/FlatpakPage.cpp:1221 src/ui/MainWindow.cpp:2082
+#: src/ui/MainWindow.cpp:2090 src/ui/MainWindow.cpp:3056
+#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
+msgid "No"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:155 src/ui/FlatpakPage.cpp:323
-#: src/ui/FlatpakPage.cpp:614 src/ui/FlatpakPage.cpp:858
-#: src/ui/FlatpakPage.cpp:1152 src/ui/FlatpakPage.cpp:1169
-#: src/ui/PackageInfoWidget.cpp:93 src/models/QueueModel.cpp:165
-#: src/models/PackageModel.cpp:176
-msgid "Install"
+#: src/ui/FlatpakPage.cpp:1221 src/ui/MainWindow.cpp:2082
+#: src/ui/MainWindow.cpp:2090 src/ui/MainWindow.cpp:3056
+#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
+msgid "Yes"
 msgstr ""
 
-#: src/ui/TransactionResultDialog.cpp:156
-msgid "Upgrade"
-msgstr ""
+#: src/ui/FlatpakPage.cpp:1227
+msgid "Installing %1 application..."
+msgid_plural "Installing %1 applications..."
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/ui/TransactionResultDialog.cpp:160
-msgid "Replace"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:161
-msgid "Obsolete"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:277 src/ui/MainWindow.cpp:697
-#: src/ui/MainWindow.cpp:883
-msgid "Flatpak"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:277 src/ui/FlatpakPage.cpp:317
-#: src/ui/FlatpakPage.cpp:623 src/ui/FlatpakPage.cpp:771
-#: src/ui/FlatpakPage.cpp:1158 src/ui/FlatpakPage.cpp:1173
-#: src/ui/PackageInfoWidget.cpp:96 src/models/QueueModel.cpp:166
-#: src/models/PackageModel.cpp:177
-msgid "Update"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:311
-msgid "Total Freed Space"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:315
-msgid "Total Download Size"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:321
-msgid "Total Install Size"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:334
-msgid "Apply offline (on next reboot)"
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:347
-msgid ""
-"This update includes DNF5 core components and must be applied offline to "
-"continue."
-msgstr ""
-
-#: src/ui/TransactionResultDialog.cpp:355 src/ui/MainWindow.cpp:334
-#: src/ui/MainWindow.cpp:466 src/ui/MainWindow.cpp:557
-msgid "Apply"
-msgstr ""
+#: src/ui/FlatpakPage.cpp:1252
+msgid "Uninstalling %1 application..."
+msgid_plural "Uninstalling %1 applications..."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/ui/MainWindow.cpp:301
 msgid "Search packages..."
@@ -907,11 +928,6 @@ msgstr ""
 
 #: src/ui/MainWindow.cpp:316
 msgid "All"
-msgstr ""
-
-#: src/ui/MainWindow.cpp:317 src/ui/FlatpakPage.cpp:320
-#: src/ui/PackageInfoWidget.cpp:201
-msgid "Installed"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:318 src/ui/PackageInfoWidget.cpp:204
@@ -939,9 +955,9 @@ msgstr ""
 msgid "Summary"
 msgstr ""
 
-#: src/ui/MainWindow.cpp:327 src/ui/FlatpakPage.cpp:657
-#: src/ui/PackageInfoWidget.cpp:136
-msgid "Description"
+#: src/ui/MainWindow.cpp:334 src/ui/MainWindow.cpp:466
+#: src/ui/MainWindow.cpp:557 src/ui/TransactionResultDialog.cpp:355
+msgid "Apply"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:335 src/ui/MainWindow.cpp:467
@@ -982,6 +998,11 @@ msgstr ""
 
 #: src/ui/MainWindow.cpp:558
 msgid "Clear"
+msgstr ""
+
+#: src/ui/MainWindow.cpp:602 src/ui/MainWindow.cpp:695
+#: src/ui/MainWindow.cpp:875 src/ui/SettingsDialog.cpp:93
+msgid "Repositories"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:607
@@ -1026,6 +1047,11 @@ msgstr ""
 msgid "AppImage Management"
 msgstr ""
 
+#: src/ui/MainWindow.cpp:697 src/ui/MainWindow.cpp:883
+#: src/ui/TransactionResultDialog.cpp:277
+msgid "Flatpak"
+msgstr ""
+
 #: src/ui/MainWindow.cpp:723 src/ui/MainWindow.cpp:2727
 msgid "Linglong Store"
 msgstr ""
@@ -1036,6 +1062,11 @@ msgstr ""
 
 #: src/ui/MainWindow.cpp:784 src/ui/RepoView.cpp:201
 msgid "Refresh Metadata"
+msgstr ""
+
+#: src/ui/MainWindow.cpp:795 src/ui/UpdateNotifySettingsDialog.cpp:37
+#: src/ui/UpdateNotifySettingsDialog.cpp:44
+msgid "Check Update Frequency Settings"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:799
@@ -1091,11 +1122,6 @@ msgstr ""
 
 #: src/ui/MainWindow.cpp:1055
 msgid "Searching..."
-msgstr ""
-
-#: src/ui/MainWindow.cpp:1073 src/ui/MainWindow.cpp:1513
-#: src/ui/FlatpakPage.cpp:434
-msgid "Loading..."
 msgstr ""
 
 #: src/ui/MainWindow.cpp:1123
@@ -1210,15 +1236,15 @@ msgstr ""
 msgid "(not reported)"
 msgstr ""
 
-#: src/ui/MainWindow.cpp:1713
-msgid "(unknown)"
-msgstr ""
-
 #: src/ui/MainWindow.cpp:1709
 msgid ""
 "The Copr repository %1 is incompatible with this platform.\n"
 "The Copr repository %1 supports the following platforms: %2\n"
 "Your platform: %3"
+msgstr ""
+
+#: src/ui/MainWindow.cpp:1713
+msgid "(unknown)"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:1721
@@ -1280,18 +1306,6 @@ msgstr ""
 
 #: src/ui/MainWindow.cpp:2082
 msgid "Version Warning"
-msgstr ""
-
-#: src/ui/MainWindow.cpp:2082 src/ui/MainWindow.cpp:2090
-#: src/ui/MainWindow.cpp:3056 src/ui/FlatpakPage.cpp:1221
-#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
-msgid "Yes"
-msgstr ""
-
-#: src/ui/MainWindow.cpp:2082 src/ui/MainWindow.cpp:2090
-#: src/ui/MainWindow.cpp:3056 src/ui/FlatpakPage.cpp:1221
-#: src/ui/RepoView.cpp:171 src/ui/RepoView.cpp:187
-msgid "No"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:2089
@@ -1404,13 +1418,6 @@ msgid_plural "%1 packages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui/MainWindow.cpp:2746 src/ui/FlatpakPage.cpp:735
-#: src/ui/FlatpakPage.cpp:1073
-msgid "%1 result"
-msgid_plural "%1 results"
-msgstr[0] ""
-msgstr[1] ""
-
 #: src/ui/MainWindow.cpp:2847
 msgid "%1 update available"
 msgid_plural "%1 updates available"
@@ -1456,16 +1463,11 @@ msgid "Import RPM GPG Key"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:2939
-msgid "Import"
-msgstr ""
-
-#: src/ui/MainWindow.cpp:2939
 msgid "Do Not Import"
 msgstr ""
 
-#: src/ui/MainWindow.cpp:2953 src/ui/MainWindow.cpp:2954
-#: src/ui/FlatpakPage.cpp:1183 src/ui/RepoView.cpp:145
-msgid "Error"
+#: src/ui/MainWindow.cpp:2939
+msgid "Import"
 msgstr ""
 
 #: src/ui/MainWindow.cpp:2967
@@ -1482,196 +1484,6 @@ msgstr ""
 
 #: src/ui/MainWindow.cpp:3056
 msgid "Pending Operations"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:395
-msgid "Flatpak Apps"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:399
-msgid "Flatpak Store"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:460
-msgid "Filter installed Flatpak apps..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:467
-msgid "Uninstall Selected"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:513
-msgid "Search Flatpak store..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:519 src/ui/FlatpakPage.cpp:1040
-msgid "All Remotes"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:524 src/ui/FlatpakPage.cpp:1221
-msgid "Install Selected"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:669
-msgid "Back to List"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:707 src/ui/FlatpakPage.cpp:995
-msgid "Loading installed Flatpak apps..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:711
-msgid "Search the Flatpak store"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:747
-msgid "Do you want to keep the data for %1 or permanently delete it?"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:748
-msgid "Delete Files"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:748
-msgid "Keep Files"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:796
-msgid "Loading popular Flatpak apps..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:811
-msgid "Searching for '%1'..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:896
-msgid "Application ID: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:897
-msgid "Version: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:898
-msgid "Branch: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:899 src/ui/FlatpakPage.cpp:1032
-msgid "Remote: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:900
-msgid "Installation: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:902
-msgid "Size: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:907 src/ui/PackageInfoWidget.cpp:228
-msgid "<i>No description available.</i>"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:942
-msgid "Installing..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:957
-msgid "Uninstalling..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:970
-msgid "Updating..."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:1019
-msgid "%1 app installed, %2 update available"
-msgid_plural "%1 apps installed, %2 updates available"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ui/FlatpakPage.cpp:1023
-msgid "%1 app installed"
-msgid_plural "%1 apps installed"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ui/FlatpakPage.cpp:1102
-msgid "Popular Flatpak apps: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:1111
-msgid "Operation: %1"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:1166
-msgid "Operation failed."
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:1176
-msgid "Flatpak Operation Error"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:1184
-msgid "Flatpak Error"
-msgstr ""
-
-#: src/ui/FlatpakPage.cpp:1220
-msgid "Install %1 selected Flatpak application?"
-msgid_plural "Install %1 selected Flatpak applications?"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ui/FlatpakPage.cpp:1227
-msgid "Installing %1 application..."
-msgid_plural "Installing %1 applications..."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ui/FlatpakPage.cpp:1252
-msgid "Uninstalling %1 application..."
-msgid_plural "Uninstalling %1 applications..."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ui/RepoView.cpp:72
-msgid "Default"
-msgstr ""
-
-#: src/ui/RepoView.cpp:72
-msgid "Priority: %1"
-msgstr ""
-
-#: src/ui/RepoView.cpp:78
-msgid "Enabled"
-msgstr ""
-
-#: src/ui/RepoView.cpp:78
-msgid "Disabled"
-msgstr ""
-
-#: src/ui/RepoView.cpp:142
-msgid "Failed to enable repository '%1'."
-msgstr ""
-
-#: src/ui/RepoView.cpp:143
-msgid "Failed to disable repository '%1'."
-msgstr ""
-
-#: src/ui/RepoView.cpp:167 src/ui/RepoView.cpp:171
-msgid "Disable Repository"
-msgstr ""
-
-#: src/ui/RepoView.cpp:170
-msgid "Disable repository '%1'?"
-msgstr ""
-
-#: src/ui/RepoView.cpp:183 src/ui/RepoView.cpp:187
-msgid "Enable Repository"
-msgstr ""
-
-#: src/ui/RepoView.cpp:186
-msgid "Enable repository '%1'?"
 msgstr ""
 
 #: src/ui/PackageInfoWidget.cpp:76
@@ -1696,6 +1508,12 @@ msgstr ""
 
 #: src/ui/PackageInfoWidget.cpp:81
 msgid "Status:"
+msgstr ""
+
+#: src/ui/PackageInfoWidget.cpp:141 src/ui/PackageView.cpp:174
+#: src/ui/QueueView.cpp:68 src/ui/TransactionResultDialog.cpp:212
+#: src/ui/TransactionResultDialog.cpp:326
+msgid "Dependencies"
 msgstr ""
 
 #: src/ui/PackageInfoWidget.cpp:146
@@ -1739,100 +1557,281 @@ msgstr ""
 msgid "<i>No file list available.</i>"
 msgstr ""
 
-#: src/main.cpp:162 checker/NotifierItem.cpp:19
-msgid "Miryu Software Center"
+#: src/ui/PackageView.cpp:322
+msgid "Install Selected (%1)"
 msgstr ""
 
-#: src/main.cpp:164
+#: src/ui/PackageView.cpp:336
+msgid "Update Selected (%1)"
+msgstr ""
+
+#: src/ui/PackageView.cpp:350
+msgid "Remove Selected (%1)"
+msgstr ""
+
+#: src/ui/PackageView.cpp:363
+msgid "Copy Selected Package Names"
+msgstr ""
+
+#: src/ui/PackageView.cpp:384 src/ui/QueueView.cpp:193
+msgid "Remove from Queue"
+msgstr ""
+
+#: src/ui/PackageView.cpp:396
+msgid "Queue for Reinstall"
+msgstr ""
+
+#: src/ui/PackageView.cpp:402 src/ui/PackageView.cpp:426
+msgid "Queue for Downgrade"
+msgstr ""
+
+#: src/ui/PackageView.cpp:408
+msgid "Queue for Removal"
+msgstr ""
+
+#: src/ui/PackageView.cpp:414
+msgid "Queue for Installation"
+msgstr ""
+
+#: src/ui/PackageView.cpp:420
+msgid "Queue for Update"
+msgstr ""
+
+#: src/ui/PackageView.cpp:435
+msgid "Copy Package Name"
+msgstr ""
+
+#: src/ui/RepoView.cpp:72
+msgid "Default"
+msgstr ""
+
+#: src/ui/RepoView.cpp:72
+msgid "Priority: %1"
+msgstr ""
+
+#: src/ui/RepoView.cpp:78
+msgid "Disabled"
+msgstr ""
+
+#: src/ui/RepoView.cpp:78
+msgid "Enabled"
+msgstr ""
+
+#: src/ui/RepoView.cpp:137 src/ui/TransactionResultDialog.cpp:109
+#: src/ui/TransactionResultDialog.cpp:112
+msgid "Repository"
+msgstr ""
+
+#: src/ui/RepoView.cpp:142
+msgid "Failed to enable repository '%1'."
+msgstr ""
+
+#: src/ui/RepoView.cpp:143
+msgid "Failed to disable repository '%1'."
+msgstr ""
+
+#: src/ui/RepoView.cpp:167 src/ui/RepoView.cpp:171
+msgid "Disable Repository"
+msgstr ""
+
+#: src/ui/RepoView.cpp:170
+msgid "Disable repository '%1'?"
+msgstr ""
+
+#: src/ui/RepoView.cpp:183 src/ui/RepoView.cpp:187
+msgid "Enable Repository"
+msgstr ""
+
+#: src/ui/RepoView.cpp:186
+msgid "Enable repository '%1'?"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:84 src/ui/SettingsDialog.cpp:92
+msgid "Settings"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:110
+msgid "Defaults"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:145
+msgid "Flatpak Settings"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:152
+msgid "Default Location"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:153
 msgid ""
-"A modern RPM package manager powered by dnf5daemon, built with Qt6 and KDE "
-"Frameworks 6."
+"Whether new Flatpak installs default to the user or system installation."
 msgstr ""
 
-#: src/main.cpp:192
-msgid "Install the specified RPM file(s)"
+#: src/ui/SettingsDialog.cpp:157
+msgid "Default Remote Repository"
 msgstr ""
 
-#: src/main.cpp:198
-msgid "Open the updates page and start updating"
+#: src/ui/SettingsDialog.cpp:158
+msgid "Remote repository name used for Flatpak operations by default."
 msgstr ""
 
-#: src/main.cpp:204
-msgid "Open the updates page"
+#: src/ui/SettingsDialog.cpp:163
+msgid "Metadata Settings"
 msgstr ""
 
-#: src/main.cpp:208
-msgid "RPM package files to install"
+#: src/ui/SettingsDialog.cpp:169 src/ui/SettingsDialog.cpp:188
+msgid " minutes"
 msgstr ""
 
-#: src/main.cpp:246
+#: src/ui/SettingsDialog.cpp:171
+msgid "Min Refresh Interval"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:172
+msgid "Minimum interval between automatic repository metadata refreshes."
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:177
+msgid "Updater Settings"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:182
+msgid "e.g. /usr/bin/dnfdragora"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:183
+msgid "Custom System Updater Path"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:184
 msgid ""
-"Failed to connect to dnf5daemon-server.\n"
+"Full path to an external system updater to launch instead of the built-in "
+"one."
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:190
+msgid "Check Update Interval"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:191
+msgid "How often Miryu checks for available RPM updates in the background."
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:194
+msgid "Show Tray Icon"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:199
+msgid "Show a system tray icon while Miryu is running."
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:201
+msgid "Dark Tray Icon"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:204
+msgid "Use a dark tray icon for better visibility on light panels."
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:234
+msgid "Repository Management"
+msgstr ""
+
+#: src/ui/SettingsDialog.cpp:239
+msgid ""
+"Repository enable / disable management is performed from the main "
+"Repositories page in the sidebar.\n"
 "\n"
-"Please ensure the dnf5daemon-server service is running:\n"
-"\n"
-"  systemctl start dnf5daemon-server\n"
-"\n"
-"If you don't have it installed, install it with:\n"
-"  dnf install dnf5daemon-server"
+"Use the sidebar \"Repositories\" entry to view, enable or disable individual "
+"software repositories and to refresh their metadata."
 msgstr ""
 
-#: src/main.cpp:252
-msgid "D-Bus error details:"
+#: src/ui/TransactionResultDialog.cpp:58
+msgid "Transaction Summary"
 msgstr ""
 
-#: src/main.cpp:255
-msgid "Connection Error"
+#: src/ui/TransactionResultDialog.cpp:69
+msgid "The following operations will be performed:"
 msgstr ""
 
-#: checker/NotifierItem.cpp:21
-msgid "Updates Available"
+#: src/ui/TransactionResultDialog.cpp:75
+msgid "Warnings"
 msgstr ""
 
-#: checker/NotifierItem.cpp:38
-msgid "Open Miryu Software Center"
+#: src/ui/TransactionResultDialog.cpp:109
+#: src/ui/TransactionResultDialog.cpp:112
+msgid "Package"
 msgstr ""
 
-#: checker/NotifierItem.cpp:47
-msgid "Start Updates"
+#: src/ui/TransactionResultDialog.cpp:110
+msgid "Freed Space"
 msgstr ""
 
-#: checker/NotifierItem.cpp:64
-msgid "Quit"
+#: src/ui/TransactionResultDialog.cpp:113
+msgid "Download Size"
 msgstr ""
 
-#: checker/main.cpp:47 checker/main.cpp:54
-msgid "Miryu Update Checker"
+#: src/ui/TransactionResultDialog.cpp:113
+msgid "Install Size"
 msgstr ""
 
-#: checker/main.cpp:56
-msgid "Checks for available RPM and Flatpak updates and notifies the user."
+#: src/ui/TransactionResultDialog.cpp:156
+msgid "Upgrade"
 msgstr ""
 
-#: checker/main.cpp:66
-msgid "Delay checking for updates by N seconds"
+#: src/ui/TransactionResultDialog.cpp:160
+msgid "Replace"
 msgstr ""
 
-#: checker/main.cpp:73
-msgid "Check immediately and ignore the configured notification interval"
+#: src/ui/TransactionResultDialog.cpp:161
+msgid "Obsolete"
 msgstr ""
 
-#: checker/main.cpp:78
-msgid "Replace an existing instance"
+#: src/ui/TransactionResultDialog.cpp:311
+msgid "Total Freed Space"
 msgstr ""
 
-#: checker/UpdateCheckNotifier.cpp:260
-msgid "%1 RPM package(s) and/or %2 Flatpak package(s) available for update"
+#: src/ui/TransactionResultDialog.cpp:315
+msgid "Total Download Size"
 msgstr ""
 
-#: checker/UpdateCheckNotifier.cpp:263
-msgid "%1 RPM package(s) available for update"
+#: src/ui/TransactionResultDialog.cpp:321
+msgid "Total Install Size"
 msgstr ""
 
-#: checker/UpdateCheckNotifier.cpp:265
-msgid "%1 Flatpak package(s) available for update"
+#: src/ui/TransactionResultDialog.cpp:334
+msgid "Apply offline (on next reboot)"
 msgstr ""
 
-#: checker/UpdateCheckNotifier.cpp:292
-msgid "View Updates"
+#: src/ui/TransactionResultDialog.cpp:347
+msgid ""
+"This update includes DNF5 core components and must be applied offline to "
+"continue."
+msgstr ""
+
+#: src/ui/UpdateNotifySettingsDialog.cpp:52
+msgid "Daily"
+msgstr ""
+
+#: src/ui/UpdateNotifySettingsDialog.cpp:54
+msgid "Weekly"
+msgstr ""
+
+#: src/ui/UpdateNotifySettingsDialog.cpp:56
+msgid "Monthly"
+msgstr ""
+
+#: src/ui/UpdateNotifySettingsDialog.cpp:58
+msgid "Never"
+msgstr ""
+
+#: src/ui/UpdateNotifySettingsDialog.cpp:60
+msgid "Update Notification Frequency"
+msgstr ""
+
+#: src/ui/UpdateNotifySettingsDialog.cpp:67
+msgid ""
+"How often miryu-software-check may notify you about available updates.\n"
+"The change takes effect the next time the update checker runs (e.g. at "
+"login)."
 msgstr ""

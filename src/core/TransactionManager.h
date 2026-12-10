@@ -43,6 +43,8 @@ private:
 
     TransactionResult buildResult(const QVariantList &transactionItems, uint resultCode);
     bool buildTransactions(const QList<Package> &packages, const TransactionOptions &opts);
+    Dnf5DaemonClient::ResolveResult resolveWithLocalReinstallFallback(
+        const QList<Package> &packages, const TransactionOptions &opts, bool allowErasing);
     void fetchInstalledEvr();
 
     // Returns "Failed to prepare transaction", or a friendlier message when a
